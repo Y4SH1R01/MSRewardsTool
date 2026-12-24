@@ -1834,6 +1834,10 @@
             box-sizing: border-box;
         }
 
+        #dialog-modal {
+            z-index: 10050 !important;
+        }
+
         /* PAINEL FLUTUANTE ARRASTÁVEL DE TOOLTIP (NÃO BLOQUEIA O DASHBOARD) */
         #tooltip-modal {
             display: none;
@@ -2899,6 +2903,479 @@
             border-color: #cbd5e1 !important;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
         }
+
+        /* ==== ESTILOS DAS NOVAS FEATURES ==== */
+        .top-btn-group {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .top-taxa-inline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
+            color: var(--text-subtle);
+        }
+
+        .top-taxa-inline strong {
+            color: var(--text);
+        }
+
+        .act-all-btn {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .act-all-btn:hover {
+            background: rgba(34, 197, 94, 0.25);
+            transform: scale(1.04);
+        }
+
+        body.light .act-all-btn {
+            background: rgba(22, 163, 74, 0.1);
+            color: #15803d;
+            border-color: rgba(22, 163, 74, 0.3);
+        }
+
+        .puzzle-completed-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--gold);
+            background: rgba(253, 224, 71, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.28);
+            padding: 2px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        body.light .puzzle-completed-badge {
+            color: var(--gold-light);
+            background: rgba(217, 119, 6, 0.1);
+            border-color: rgba(217, 119, 6, 0.3);
+        }
+
+        .meta-value-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.15;
+        }
+
+        .meta-reais-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .converter-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-right: 36px;
+        }
+
+        .converter-header-row .converter-title {
+            margin-bottom: 0;
+        }
+
+        .converter-swap-btn {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .converter-swap-btn:hover {
+            background: rgba(34, 197, 94, 0.24);
+            border-color: var(--accent);
+        }
+
+        body.light .converter-swap-btn {
+            background: rgba(22, 163, 74, 0.1);
+            color: #15803d;
+            border-color: rgba(22, 163, 74, 0.35);
+        }
+
+        .converter-presets {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .converter-presets .preset-btn {
+            width: 100%;
+            text-align: center;
+            padding: 8px 6px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-sizing: border-box;
+        }
+
+        .converter-presets .preset-btn:hover {
+            background: rgba(34, 197, 94, 0.12);
+            border-color: rgba(34, 197, 94, 0.45);
+        }
+
+        body.light .converter-presets .preset-btn {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: #cbd5e1;
+        }
+
+        @media (max-width: 380px) {
+            .converter-presets {
+                grid-auto-flow: row;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .history-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 85px;
+            max-width: 48%;
+        }
+
+        .history-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hist-note-input {
+            flex: 1 0 100% !important;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px 14px !important;
+            font-size: 13.5px !important;
+        }
+
+        @media (max-width: 480px) {
+            .hist-note-input {
+                order: 3;
+            }
+            .add-history button {
+                order: 4;
+            }
+        }
+
+        .backup-header-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .backup-status-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .backup-status-badge.warn {
+            background: rgba(249, 115, 22, 0.16);
+            color: #fb923c;
+            border: 1px solid rgba(249, 115, 22, 0.35);
+        }
+
+        body.light .backup-status-badge.warn {
+            background: rgba(234, 88, 12, 0.12);
+            color: #c2410c;
+        }
+
+        .backup-status-badge.ok {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        body.light .backup-status-badge.ok {
+            background: rgba(22, 163, 74, 0.12);
+            color: #15803d;
+        }
+
+        .mini-chart {
+            height: auto !important;
+            min-height: 100px;
+        }
+
+        .mini-chart svg {
+            height: 100px !important;
+            display: block;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .chart-legend-items {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chart-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-swatch-curr {
+            width: 12px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .legend-swatch-prev {
+            width: 12px;
+            height: 0;
+            border-top: 2px dashed var(--text-muted);
+            display: inline-block;
+        }
+
+        .card-hidden-by-user {
+            display: none !important;
+        }
+
+        #redeem-modal, #rate-modal, #meta-modal, #edit-history-modal, #gap-modal, #card-preview-modal, #panel-config-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        #redeem-content, #rate-content, #meta-content, #edit-history-content, #gap-content, #card-preview-content, #panel-config-content {
+            background-color: #121212 !important;
+            background-image: linear-gradient(135deg, rgba(34, 197, 94, 0.18) 0%, #161616 45%, rgba(249, 115, 22, 0.16) 100%) !important;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 440px;
+            width: 92%;
+            color: var(--text);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 0, 0, 0.75);
+            position: relative;
+            box-sizing: border-box;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #card-preview-content {
+            max-width: 780px !important;
+        }
+
+        body.light #redeem-content, body.light #rate-content, body.light #meta-content, body.light #edit-history-content, body.light #gap-content, body.light #card-preview-content, body.light #panel-config-content {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .panel-config-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            margin-bottom: 6px;
+            font-size: 13.5px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        body.light .panel-config-row {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .panel-config-row input[type="checkbox"] {
+            accent-color: var(--accent);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .redeem-history-list {
+            max-height: 145px;
+            overflow-y: auto;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 8px;
+        }
+
+        body.light .redeem-history-list {
+            border-top-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .redeem-history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12.5px;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        body.light .redeem-history-item {
+            border-bottom-color: rgba(0, 0, 0, 0.06);
+        }
+
+        #floating-streak-alert {
+            position: fixed;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 13px;
+            border-radius: 16px;
+            max-width: 215px;
+            background: rgba(18, 13, 9, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(249, 115, 22, 0.65);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(249, 115, 22, 0.22);
+            color: var(--text);
+            cursor: pointer;
+            animation: streakAlertPulse 2.4s infinite ease-in-out;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        #floating-streak-alert:hover {
+            border-color: #fb923c;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 28px rgba(249, 115, 22, 0.4);
+        }
+
+        body.light #floating-streak-alert {
+            background: rgba(255, 255, 255, 0.84);
+            border-color: rgba(234, 88, 12, 0.65);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), 0 0 20px rgba(234, 88, 12, 0.16);
+        }
+
+        @keyframes streakAlertPulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 14px rgba(249, 115, 22, 0.2); }
+            50% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(249, 115, 22, 0.55); }
+        }
+
+        .floating-alert-icon {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .floating-alert-body {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .floating-alert-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fb923c;
+            line-height: 1.2;
+        }
+
+        body.light .floating-alert-title {
+            color: #c2410c;
+        }
+
+        .floating-alert-sub {
+            font-size: 11px;
+            color: var(--text-subtle);
+            line-height: 1.25;
+        }
+
+        .floating-alert-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 4px;
+            line-height: 1;
+            align-self: flex-start;
+            border-radius: 6px;
+        }
+
+        .floating-alert-close:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        @media (max-width: 1340px) {
+            #floating-streak-alert {
+                top: auto;
+                bottom: 14px;
+                left: 14px;
+                transform: none;
+                max-width: 280px;
+            }
+        }
+        /* ==== FIM: ESTILOS DAS NOVAS FEATURES ==== */
     </style>
 </head>
 <body>
@@ -2931,7 +3408,10 @@
                             <span id="saldo-reais" class="top-saldo-reais">≈ R$ 0,00</span>
                         </div>
                     </div>
-                    <button onclick="editarSaldoConta()" class="top-edit-btn">Editar Saldo</button>
+                    <div class="top-btn-group">
+                        <button onclick="abrirModalResgate()" class="top-edit-btn secondary" title="Registrar resgate de gift card/prêmio">🎁 Resgatar</button>
+                        <button onclick="editarSaldoConta()" class="top-edit-btn">Editar Saldo</button>
+                    </div>
                 </div>
                 
                 <div class="top-divider"></div>
@@ -2947,20 +3427,21 @@
                     </div>
                     <button onclick="editarExemplo()" class="top-edit-btn secondary">Editar Taxa</button>
                 </div>
-            </div>
 
-            <!-- TAXA ATUAL -->
-            <div class="taxa" data-card-id="taxa">
-                <strong><span class="card-drag-handle" title="Segure e arraste para reordenar">⠿</span> Taxa atual de conversão:</strong><br>
-                <span id="taxa-atual">172,17 pontos ≈ R$ 1,00</span><br>
-                <small>Baseado no exemplo acima • Atualiza automaticamente</small>
+                <div class="top-divider"></div>
+
+                <div class="top-taxa-inline">
+                    <span>💱 <strong>Taxa atual:</strong> <span id="taxa-atual">172,17 pontos ≈ R$ 1,00</span></span>
+                    <small style="color:var(--text-muted);">Atualiza automaticamente</small>
+                </div>
             </div>
             
-            <!-- ATIVIDADES E QUEBRA-CABEÇA -->
+           <!-- ATIVIDADES E QUEBRA-CABEÇA -->
             <div class="activities-puzzle-card" data-card-id="activities-puzzle">
                 <div class="col-activities">
                     <div class="act-title">
                         <span><span class="card-drag-handle" title="Segure e arraste para reordenar">⠿</span> Atividades (7d)</span>
+                        <button type="button" class="act-all-btn" onclick="completeAllActivities()" title="Marcar todas as atividades de hoje">✓ Todas</button>
                     </div>
                     <div id="activities-list"></div>
                 </div>
@@ -2970,7 +3451,10 @@
                 <div class="col-puzzle" onclick="editPuzzlePieces()">
                     <div class="puzzle-header">
                         <span class="puzzle-title">🧩 Quebra-Cabeça</span>
-                        <span id="puzzle-badge" class="puzzle-badge">0 / 12</span>
+                        <div style="display:flex; align-items:center; gap:4px;">
+                            <span id="puzzle-completed-count" class="puzzle-completed-badge" onclick="event.stopPropagation(); editPuzzlesCompleted();" title="Total de quebra-cabeças completados (clique para ajustar)">🏆 0</span>
+                            <span id="puzzle-badge" class="puzzle-badge">0 / 12</span>
+                        </div>
                     </div>
                     <div id="puzzle-grid" class="puzzle-board-container"></div>
                     <div class="puzzle-footer">
@@ -2989,11 +3473,14 @@
                     '🥈 <strong>Prata:</strong> 500 a 749 pts/mês (Buscas: 30, ganhos por dólar gasto na MS Store: 10x)<br>' +
                     '🥇 <strong>Gold:</strong> 750+ pts/mês (Buscas: 60, ganhos por dólar gasto na MS Store: 10x)<br><br>' +
                     '💡 <strong>Dica:</strong> Clique no botão &quot;🔗 Níveis&quot; no rodapé da página para abrir a página oficial da Microsoft com a tabela completa de níveis e benefícios.', this)" class="tooltip-icon">ℹ️</span>
-                <div class="meta-title">
+                 <div class="meta-title">
                     <span><span class="card-drag-handle" title="Segure e arraste para reordenar">⠿</span> Meta Mensal <span id="current-tier" class="tier-badge tier-membro">Membro</span></span>
                     <div class="meta-value-group">
                         <button onclick="editMeta()" class="edit-btn">Editar</button>
-                        <span id="meta-value" class="meta-value">0 pts</span>
+                        <div class="meta-value-stack">
+                            <span id="meta-value" class="meta-value">0 pts</span>
+                            <span id="meta-reais" class="meta-reais-sub">R$ 0,00</span>
+                        </div>
                     </div>
                 </div>
                 <div class="progress-bar">
@@ -3001,7 +3488,7 @@
                     <div class="progress-marker" id="progress-marker" onclick="explicarMarcaFantasma(this)" title="Clique para entender o Ritmo Ideal"></div>
                 </div>
                 <div class="meta-info">
-                    <span id="pontos-meta">0 pts</span>
+                    <span><span id="pontos-meta">0 pts</span><span id="pontos-meta-reais" style="color:var(--gold); font-size:12px; font-weight:600; margin-left:4px;"></span></span>
                     <span id="meta-pacing-wrap"><strong id="percent">0%</strong> da meta</span>
                 </div>
             </div>
@@ -3033,7 +3520,10 @@
 
                 <div class="estimate-event-header">
                     <span id="event-card-title" class="estimate-event-title">🎯 Meta por Data</span>
-                    <button onclick="abrirModalMetaEvento()" class="edit-btn" style="padding:4px 12px; font-size:12px;">Configurar</button>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button id="event-quick-30d-btn" onclick="adiarMetaEvento30d(true)" class="edit-btn" style="display:none; padding:4px 10px; font-size:11.5px; background:var(--card-subtle); color:var(--text); border:1px solid var(--border);" title="Adiar meta em +30 dias para o próximo mês">⏭️ +30d</button>
+                        <button onclick="abrirModalMetaEvento()" class="edit-btn" style="padding:4px 12px; font-size:12px;">Configurar</button>
+                    </div>
                 </div>
                 <div id="event-card-body" class="estimate-event-body"></div>
             </div>
@@ -3059,22 +3549,25 @@
 
             <!-- CONVERSOR -->
             <div class="section converter" data-card-id="converter">
-                <div class="converter-title">
-                    <span class="card-drag-handle" title="Segure e arraste para reordenar">⠿</span>
-                    <span style="font-size:28px;">🎮</span>
-                    <span>Pontos → Reais</span>
+                <div class="converter-header-row">
+                    <div class="converter-title">
+                        <span class="card-drag-handle" title="Segure e arraste para reordenar">⠿</span>
+                        <span style="font-size:28px;">🎮</span>
+                        <span id="converter-title-text">Pontos → Reais</span>
+                    </div>
+                    <button type="button" onclick="toggleConverterMode()" class="converter-swap-btn" title="Alternar entre Pontos → Reais e Reais → Pontos">⇄ Inverter</button>
                 </div>
+                <div id="converter-presets" class="converter-presets"></div>
                 <div class="input-container">
-                    <input type="text" id="pontos" placeholder="0">
-                    <span class="label">pontos</span>
+                    <input type="text" id="pontos" placeholder="0" autocomplete="off">
+                    <span class="label" id="converter-input-label">pontos</span>
                 </div>
                 <div class="result">
                     <small>EQUIVALE A</small>
                     <div class="value" id="resultado">R$ 0,00</div>
                 </div>
-                <span onclick="mostrarTooltip('Conversor Pontos → Reais', 'Calcula quanto valem seus pontos em reais brasileiros.<br><br>' +
-                    'A taxa é definida pelo seu exemplo personalizado (ex: 5.165 pts = R$ 30,00).<br><br>' +
-                    'Atualiza automaticamente conforme você edita o exemplo acima.', this)" class="tooltip-icon">ℹ️</span>
+                <span onclick="mostrarTooltip('Conversor Pontos ⇄ Reais', 'Calcula quanto valem seus pontos em reais brasileiros — ou quantos pontos você precisa para um valor em R$.<br><br>' +
+                    'Use o botão <strong>⇄ Inverter</strong> para trocar a direção e os atalhos para simular Saldo, Meta ou valores comuns.', this)" class="tooltip-icon">ℹ️</span>
             </div>
 
             <!-- HISTÓRICO -->
@@ -3085,14 +3578,18 @@
 					Total acumulado: <strong id="total-acumulado">0 pts</strong>
 				</div>
                 <div class="add-history">
-                    <input type="date" id="hist-date" max="">
-                    <input type="text" id="hist-pontos" placeholder="Pontos (ex: 620)" maxlength="5">
+                    <input type="date" id="hist-date" name="hist-date" max="" autocomplete="off">
+                    <input type="text" id="hist-pontos" name="hist-pontos" placeholder="Pontos (ex: 620)" maxlength="5" autocomplete="off">
                     <button onclick="addToHistory()">Adicionar</button>
+                    <input type="text" id="hist-nota" name="hist-nota" class="hist-note-input" placeholder="📝 Nota opcional (ex: Bônus +1000, Compra MS Store)" maxlength="40" autocomplete="off">
                 </div>
                 <div class="backup-accordion" id="backup-accordion">
                     <button type="button" class="backup-accordion-header" onclick="toggleBackupAccordion()">
                         <span>📂 Opções de Backup e Transferência</span>
-                        <span class="accordion-arrow" id="backup-arrow">▼</span>
+                        <span class="backup-header-right">
+                            <span id="backup-status-badge" class="backup-status-badge warn">⚠️ Sem backup</span>
+                            <span class="accordion-arrow" id="backup-arrow">▼</span>
+                        </span>
                     </button>
                     <div class="backup-accordion-content" id="backup-content" style="display:none;">
                         <div class="backup-section-label">📤 Exportar:</div>
@@ -3162,7 +3659,7 @@
         </div>
 
         <div class="footer">
-            <span class="footer-text">Microsoft Rewards Tool — Feito para caçadores brasileiros • <strong>v1.10.1</strong></span>
+            <span class="footer-text">Microsoft Rewards Tool — Feito para caçadores brasileiros • <strong>v1.11</strong></span>
             <div class="footer-buttons">
                 <a href="https://rewards.bing.com/about" target="_blank" rel="noopener noreferrer" class="footer-btn">🔗 Níveis</a>
                 <button onclick="abrirChangelog()" class="footer-btn">📜 Changelog</button>
@@ -3271,19 +3768,182 @@
 
             <div id="event-goal-display" class="event-card"></div>
 
-            <div class="dialog-buttons" style="margin-top:14px;">
+            <div class="dialog-buttons" style="margin-top:14px; flex-wrap:wrap;">
+                <button id="event-end-btn" onclick="encerrarMetaEvento()" class="dialog-btn" style="background:#ef4444; color:#fff; display:none;">🗑️ Encerrar</button>
+                <button id="event-postpone-btn" onclick="adiarMetaEvento30d(false)" class="dialog-btn cancel" style="display:none;">⏭️ +30 dias</button>
                 <button onclick="salvarMetaEvento()" class="dialog-btn confirm">Salvar Meta</button>
             </div>
         </div>
     </div>
+
+    <!-- ==== NOVOS MODAIS E ALERTA FLUTUANTE ==== -->
+    <!-- Alerta Flutuante de Streak em Risco (Lado Esquerdo sobre o Starfield) -->
+    <div id="floating-streak-alert" onclick="focarInputPontosDoAlerta()" title="Clique para registrar seus pontos de hoje">
+        <span id="lottie-streak-alert-icon" class="floating-alert-icon">⏰</span>
+        <div class="floating-alert-body">
+            <span id="floating-alert-title" class="floating-alert-title">Streak em risco!</span>
+            <span id="floating-alert-sub" class="floating-alert-sub">Ainda não registrou hoje</span>
+        </div>
+        <button type="button" class="floating-alert-close" onclick="event.stopPropagation(); dispensarAlertaStreak();" title="Dispensar nesta sessão">✕</button>
+    </div>
+
+    <!-- Modal Registrar Resgate -->
+    <div id="redeem-modal" onclick="if(event.target.id==='redeem-modal')fecharModalResgate()">
+        <div id="redeem-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">🎁 Registrar Resgate</h3>
+            <p style="color:var(--text-subtle); font-size:13px; margin:0 0 10px 0; line-height:1.4;">
+                Deduz os pontos do seu Saldo em Conta e salva no histórico de resgates.
+            </p>
+            <div id="redeem-presets" class="preset-group"></div>
+            <input type="text" id="redeem-name" class="dialog-input" placeholder="Prêmio (ex: Gift Card Xbox R$ 30)" style="margin-top:4px;">
+            <input type="text" id="redeem-points" class="dialog-input" placeholder="Pontos gastos (ex: 5165)" style="margin-top:8px;">
+            <div id="redeem-preview" class="event-card" style="margin-top:10px; font-size:13px;"></div>
+            <div id="redeem-history-container" class="redeem-history-list"></div>
+            <div class="dialog-buttons" style="margin-top:14px;">
+                <button onclick="fecharModalResgate()" class="dialog-btn cancel">Cancelar</button>
+                <button onclick="confirmarResgate()" class="dialog-btn confirm">Confirmar Resgate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Único de Taxa Base -->
+    <div id="rate-modal" onclick="if(event.target.id==='rate-modal')fecharModalTaxa()">
+        <div id="rate-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">⚖️ Editar Taxa Base</h3>
+            <p style="color:var(--text-subtle); font-size:13px; margin:0 0 10px 0; line-height:1.4;">
+                Defina a relação de pontos e reais do seu gift card de referência.
+            </p>
+            <div class="preset-group">
+                <button type="button" class="preset-btn" onclick="aplicarPresetTaxa(2580, 15)">R$ 15 (2.580)</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetTaxa(5165, 30)">Padrão R$ 30 (5.165)</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetTaxa(86050, 500)">R$ 500 (86.050)</button>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+                <div style="flex:1;">
+                    <small style="color:var(--text-muted); font-size:11px;">Pontos</small>
+                    <input type="text" id="rate-points" class="dialog-input" placeholder="5165" style="margin-top:4px;">
+                </div>
+                <div style="flex:1;">
+                    <small style="color:var(--text-muted); font-size:11px;">Valor em Reais (R$)</small>
+                    <input type="text" id="rate-reais" class="dialog-input" placeholder="30,00" style="margin-top:4px;">
+                </div>
+            </div>
+            <div id="rate-live-preview" class="event-card" style="margin-top:10px; text-align:center; font-size:13.5px;"></div>
+            <div class="dialog-buttons" style="margin-top:14px;">
+                <button onclick="fecharModalTaxa()" class="dialog-btn cancel">Cancelar</button>
+                <button onclick="salvarModalTaxa()" class="dialog-btn confirm">Salvar Taxa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Meta Mensal (Pontos e Reais) -->
+    <div id="meta-modal" onclick="if(event.target.id==='meta-modal')fecharModalMeta()">
+        <div id="meta-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">🎯 Editar Meta Mensal</h3>
+            <p style="color:var(--text-subtle); font-size:13px; margin:0 0 10px 0; line-height:1.4;">
+                Digite em <strong>Pontos</strong> ou em <strong>Reais (R$)</strong> — os dois campos sincronizam automaticamente.
+            </p>
+            <div class="preset-group">
+                <button type="button" class="preset-btn" onclick="aplicarPresetMetaPts(500)">🥈 500 pts</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetMetaPts(750)">🥇 750 pts</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetMetaPts(5165)">5.165 pts</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetMetaPts(10000)">10.000 pts</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetMetaReais(30)">R$ 30</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetMetaReais(50)">R$ 50</button>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+                <div style="flex:1;">
+                    <small style="color:var(--text-muted); font-size:11px;">Meta em Pontos</small>
+                    <input type="text" id="meta-input-pts" class="dialog-input" placeholder="10000" style="margin-top:4px;">
+                </div>
+                <div style="flex:1;">
+                    <small style="color:var(--text-muted); font-size:11px;">Equivalente em R$</small>
+                    <input type="text" id="meta-input-reais" class="dialog-input" placeholder="58,08" style="margin-top:4px;">
+                </div>
+            </div>
+            <div class="dialog-buttons" style="margin-top:16px;">
+                <button onclick="fecharModalMeta()" class="dialog-btn cancel">Cancelar</button>
+                <button onclick="salvarModalMeta()" class="dialog-btn confirm">Salvar Meta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar/Excluir Item do Histórico -->
+    <div id="edit-history-modal" onclick="if(event.target.id==='edit-history-modal')fecharModalEditarHistorico()">
+        <div id="edit-history-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">✏️ Editar Registro</h3>
+            <p id="edit-hist-date-label" style="color:var(--text-subtle); font-size:13.5px; margin:0 0 10px 0;"></p>
+            <small style="color:var(--text-muted); font-size:11px;">Pontos do dia</small>
+            <input type="text" id="edit-hist-pontos" class="dialog-input" placeholder="Pontos" maxlength="5" style="margin-top:4px; margin-bottom:10px;">
+            <small style="color:var(--text-muted); font-size:11px;">Nota opcional</small>
+            <input type="text" id="edit-hist-nota" class="dialog-input" placeholder="Ex: Bônus +1000, Compra MS Store" maxlength="40" style="margin-top:4px;">
+            <div class="dialog-buttons" style="margin-top:16px;">
+                <button onclick="fecharModalEditarHistorico()" class="dialog-btn cancel">Cancelar</button>
+                <button onclick="excluirItemHistoricoModal()" class="dialog-btn" style="background:#ef4444; color:#fff;">🗑️ Excluir</button>
+                <button onclick="salvarItemHistoricoModal()" class="dialog-btn confirm">💾 Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Confirmação de Pulo de Dias / Proteção 14 Dias -->
+    <div id="gap-modal">
+        <div id="gap-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">⚠️ Pulo de Dias Detectado</h3>
+            <p id="gap-message" style="color:var(--text-subtle); font-size:13.5px; margin:0 0 12px 0; line-height:1.5;"></p>
+            <div id="gap-details" class="event-card" style="font-size:12.5px; line-height:1.5;"></div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:16px;">
+                <button id="gap-protect-btn" onclick="confirmarProtecao14Dias()" class="dialog-btn" style="background:linear-gradient(135deg, #3b82f6, #2563eb); color:#fff; display:none;"></button>
+                <button onclick="confirmarResetPorPulo()" class="dialog-btn" style="background:#ef4444; color:#fff;">🔄 Confirmar Pulo e Resetar Atividades/Streak</button>
+                <button onclick="ignorarPuloPorEnquanto()" class="dialog-btn cancel">⏳ Ignorar (vou registrar o dia atrasado)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Preview do Card do Mês -->
+    <div id="card-preview-modal" onclick="if(event.target.id==='card-preview-modal')fecharModalPreviewCard()">
+        <div id="card-preview-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">📸 Preview — Card do Mês</h3>
+            <div style="border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#000; margin-top:10px;">
+                <canvas id="card-preview-canvas" width="1200" height="700" style="width:100%; height:auto; display:block;"></canvas>
+            </div>
+            <div class="dialog-buttons" style="margin-top:14px;">
+                <button onclick="fecharModalPreviewCard()" class="dialog-btn cancel">Fechar</button>
+                <button onclick="copiarImagemCardPreview()" class="dialog-btn" style="background:#3b82f6; color:#fff;">📋 Copiar Imagem</button>
+                <button onclick="baixarImagemCardPreview()" class="dialog-btn confirm">⬇️ Baixar PNG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Organizar Painel (Estrelas & Cards Visíveis) -->
+    <div id="panel-config-modal" onclick="if(event.target.id==='panel-config-modal')fecharPanelConfig()">
+        <div id="panel-config-content">
+            <h3 style="margin-top:0; font-size:20px; display:flex; align-items:center; gap:8px;">🔀 Organizar Painel</h3>
+            <p style="color:var(--text-subtle); font-size:12.5px; margin:0 0 12px 0; line-height:1.45;">
+                Segure e arraste qualquer card pelo ícone <strong>⠿</strong> para reordenar, ou personalize abaixo:
+            </p>
+            <label class="panel-config-row" style="border-color:rgba(34,197,94,0.4);">
+                <span>✨ <strong>Animação de Estrelas (Fundo)</strong></span>
+                <input type="checkbox" id="toggle-starfield-cb" onchange="toggleStarfield(this.checked)">
+            </label>
+            <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin:12px 0 6px 0;">
+                👁️ Cards Visíveis
+            </div>
+            <div id="panel-cards-visibility-list"></div>
+            <div class="dialog-buttons" style="margin-top:14px;">
+                <button onclick="resetarOrdemDashboard()" class="dialog-btn cancel">🔄 Restaurar Padrão</button>
+                <button onclick="fecharPanelConfig()" class="dialog-btn confirm">Concluir</button>
+            </div>
+        </div>
+    </div>
+    <!-- ==== FIM: NOVOS MODAIS E ALERTA FLUTUANTE ==== -->
 	
     <!-- Toast -->
     <div id="toast" class="toast"></div>
 
     <script>
         // ==================== CONFIGURAÇÕES INICIAIS ====================
-        const VERSION = "1.10.1";
-        const DATA_VERSION = "1.10.1";
+        const VERSION = "1.11";
+        const DATA_VERSION = "1.11";
         let isHorizontalMode = localStorage.getItem('horizontalMode') === 'true';
 
         // ==================== HELPER: LOCAL DATE FIX ====================
@@ -3392,6 +4052,12 @@
                 saldoConta: 0,
                 eventGoal: null,
                 puzzleData: null,
+                puzzlesCompleted: 0,
+                redemptions: [],
+                protectedDates: [],
+                lastGapHandledKey: null,
+                lastBackupExportAt: null,
+                lastKnownStreak: 0,
                 metaMensal: 0,
                 totalMensal: 0,
                 streak: 0,
@@ -3419,6 +4085,10 @@
                     this.data = { ...this.data, ...savedData };
                     if (this.data.saldoConta === undefined) this.data.saldoConta = 0;
                     if (!Array.isArray(this.data.history)) this.data.history = [];
+                    if (!Array.isArray(this.data.redemptions)) this.data.redemptions = [];
+                    if (!Array.isArray(this.data.protectedDates)) this.data.protectedDates = [];
+                    if (typeof this.data.puzzlesCompleted !== 'number' || this.data.puzzlesCompleted < 0) this.data.puzzlesCompleted = 0;
+                    if (typeof this.data.lastKnownStreak !== 'number') this.data.lastKnownStreak = this.data.streak || 0;
                     if (!this.data.monthlyArchives || typeof this.data.monthlyArchives !== 'object') {
                         this.data.monthlyArchives = {};
                     }
@@ -3430,6 +4100,9 @@
                     if (!this.data.activitiesData || Object.keys(this.data.activitiesData).length === 0) {
                         this.data.activitiesData = getDefaultActivities();
                         this.save();
+                    }
+                    if (this.data.streak > 0) {
+                        this.data.lastKnownStreak = this.data.streak;
                     }
                     const currentMonth = getLocalDateString().substring(0, 7);
                     if (this.data.history.some(h => h.fullDate && h.fullDate.startsWith(currentMonth))) {
@@ -3466,6 +4139,9 @@
             },
 
             save(backupReason = null) {
+                if (this.data.streak > 0) {
+                    this.data.lastKnownStreak = this.data.streak;
+                }
                 const nextJson = JSON.stringify(this.data);
                 const prevRaw = localStorage.getItem('rewardsData');
 
@@ -3516,28 +4192,39 @@
                     .reduce((sum, item) => sum + item.pontos, 0);
             },
 
-            addToHistory(pontos, fullDate) {
+            addToHistory(pontos, fullDate, note = '') {
                 const dateObj = new Date(fullDate + 'T00:00:00'); 
                 const displayDate = dateObj.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '');
 
                 const todayStr = getLocalDateString();
-                if (!this.data.streakManualOverride && fullDate === todayStr && this.data.lastStreakDate !== todayStr) {
+                if (!this.data.streakManualOverride && !isGapPendingConfirmation() && fullDate === todayStr && this.data.lastStreakDate !== todayStr) {
                     this.data.streak = calculateStreak();
                 }
 
                 let diffPontos = pontos;
+                let finalNote = String(note || '').trim().slice(0, 40);
                 const existingIndex = this.data.history.findIndex(h => h.fullDate === fullDate);
                 if (existingIndex !== -1) {
                     diffPontos = pontos - this.data.history[existingIndex].pontos;
+                    if (!finalNote && this.data.history[existingIndex].note) {
+                        finalNote = this.data.history[existingIndex].note;
+                    }
                     this.data.history.splice(existingIndex, 1);
                 }
 
-                this.data.history.push({
+                if (Array.isArray(this.data.protectedDates)) {
+                    this.data.protectedDates = this.data.protectedDates.filter(d => d !== fullDate);
+                }
+
+                const entry = {
                     fullDate,
                     displayDate,
                     pontos,
                     timestamp: Date.now()
-                });
+                };
+                if (finalNote) entry.note = finalNote;
+
+                this.data.history.push(entry);
 
                 this.data.saldoConta = Math.max(0, (this.data.saldoConta || 0) + diffPontos);
 
@@ -3549,10 +4236,10 @@
                 if (fullDate === todayStr && this.data.lastStreakDate !== todayStr) {
                     this.data.streak++;
                     this.data.lastStreakDate = todayStr;
-                    if (!this.data.streakManualOverride) {
+                    if (!this.data.streakManualOverride && !isGapPendingConfirmation()) {
                         this.data.streak = Math.max(this.data.streak, calculateStreak());
                     }
-                } else if (!this.data.streakManualOverride) {
+                } else if (!this.data.streakManualOverride && !isGapPendingConfirmation()) {
                     this.data.streak = calculateStreak();
                 }
 
@@ -3596,9 +4283,14 @@
                 this.save('Excluir item do histórico');
             },
 
-            editHistoryItem(index, newPontos) {
+            editHistoryItem(index, newPontos, newNote = undefined) {
                 const diff = newPontos - this.data.history[index].pontos;
                 this.data.history[index].pontos = newPontos;
+                if (newNote !== undefined) {
+                    const cleanNote = String(newNote || '').trim().slice(0, 40);
+                    if (cleanNote) this.data.history[index].note = cleanNote;
+                    else delete this.data.history[index].note;
+                }
                 this.data.saldoConta = Math.max(0, (this.data.saldoConta || 0) + diff);
                 this.recalculateMonthlyTotal();
                 this.save('Editar pontos no histórico');
@@ -3700,7 +4392,8 @@
         function calculateStreak() {
             const today = getLocalDateString();
             const yesterday = getPreviousDay(today);
-            
+            const protectedSet = new Set(AppState.data.protectedDates || []);
+
             let activeDates = [];
             if (AppState.data.history.length > 0) {
                 activeDates = [...new Set(AppState.data.history.map(h => h.fullDate).filter(Boolean))];
@@ -3711,12 +4404,25 @@
             if (activeDates.length === 0) {
                 const lastKnown = getLatestArchivedDate();
                 if (!lastKnown) return 0;
-                if (lastKnown !== today && lastKnown !== yesterday) return 0;
+                let probe = yesterday;
+                let guard = 0;
+                while (probe > lastKnown && protectedSet.has(probe) && guard < 30) {
+                    probe = getPreviousDay(probe);
+                    guard++;
+                }
+                if (lastKnown !== today && lastKnown !== probe) return 0;
                 return AppState.data.streak || 0;
             }
 
-            // Se o último registro foi antes de ontem, a sequência realmente quebrou!
-            if (activeDates[0] !== today && activeDates[0] !== yesterday) {
+            let startExpected = activeDates[0] === today ? today : yesterday;
+            let guardStart = 0;
+            while (startExpected > activeDates[0] && protectedSet.has(startExpected) && guardStart < 30) {
+                startExpected = getPreviousDay(startExpected);
+                guardStart++;
+            }
+
+            // Se o último registro foi antes de ontem (e os dias intermediários não têm proteção), a sequência realmente quebrou!
+            if (activeDates[0] !== today && activeDates[0] !== startExpected) {
                 return 0;
             }
 
@@ -3730,6 +4436,8 @@
                     streakTabela++;
                     checkDate = getPreviousDay(checkDate);
                     activeIndex++;
+                } else if (protectedSet.has(checkDate) && activeDates[activeIndex] < checkDate) {
+                    checkDate = getPreviousDay(checkDate);
                 } else if (activeDates[activeIndex] < checkDate) {
                     streakBrokenInHistory = true;
                     break;
@@ -3741,8 +4449,21 @@
             if (!streakBrokenInHistory && activeIndex >= activeDates.length && streakTabela > 0) {
                 let missingMonthKey = checkDate.substring(0, 7);
                 let archiveToCheck = AppState.data.monthlyArchives[missingMonthKey];
+                let safetyHops = 0;
 
-                while (archiveToCheck && archiveToCheck.history) {
+                while (safetyHops < 60) {
+                    safetyHops++;
+                    if (protectedSet.has(checkDate)) {
+                        checkDate = getPreviousDay(checkDate);
+                        const newMonthKey = checkDate.substring(0, 7);
+                        if (newMonthKey !== missingMonthKey) {
+                            missingMonthKey = newMonthKey;
+                            archiveToCheck = AppState.data.monthlyArchives[missingMonthKey];
+                        }
+                        continue;
+                    }
+                    if (!archiveToCheck || !archiveToCheck.history) break;
+
                     let archiveDates = [...new Set(archiveToCheck.history.map(h => h.fullDate).filter(Boolean))].sort().reverse();
                     let archiveIndex = 0;
                     let foundInThisArchive = false;
@@ -3753,6 +4474,8 @@
                             checkDate = getPreviousDay(checkDate);
                             archiveIndex++;
                             foundInThisArchive = true;
+                        } else if (protectedSet.has(checkDate) && archiveDates[archiveIndex] < checkDate) {
+                            checkDate = getPreviousDay(checkDate);
                         } else if (archiveDates[archiveIndex] < checkDate) {
                             streakBrokenInHistory = true;
                             break;
@@ -3780,32 +4503,246 @@
             return Math.max(AppState.data.streak || 0, streakTabela);
         }
 
-        // ==================== ATIVITIES LOGIC ====================
-        let fpHistDate = null;
-        function checkActivityCycles() {
+        // ==================== DETECÇÃO DE PULO DE MÚLTIPLOS DIAS (DOUBLE-CHECK) ====================
+        function getAllPointDatesSet() {
+            const set = new Set();
+            (AppState.data.history || []).forEach(h => {
+                if (h && h.fullDate) set.add(h.fullDate);
+            });
+            const archives = AppState.data.monthlyArchives || {};
+            for (let m in archives) {
+                const arc = archives[m];
+                if (arc && Array.isArray(arc.history)) {
+                    arc.history.forEach(h => {
+                        if (h && h.fullDate) set.add(h.fullDate);
+                    });
+                }
+            }
+            if (AppState.data.lastStreakDate) set.add(AppState.data.lastStreakDate);
+            return set;
+        }
+
+        function getLatestRealPointDate() {
+            const dates = Array.from(getAllPointDatesSet())
+                .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+                .sort()
+                .reverse();
+            return dates[0] || null;
+        }
+
+        function getDaysBetweenDates(olderDateStr, newerDateStr) {
+            const d1 = new Date(olderDateStr + 'T12:00:00');
+            const d2 = new Date(newerDateStr + 'T12:00:00');
+            return Math.round((d2 - d1) / 86400000);
+        }
+
+        function getMissedDatesForGap(lastDateStr, todayStr) {
+            const pointDates = getAllPointDatesSet();
+            const protectedSet = new Set(AppState.data.protectedDates || []);
+            const missed = [];
+            let cursor = getPreviousDay(todayStr);
+            let safety = 0;
+
+            while (cursor > lastDateStr && safety < 365) {
+                if (!pointDates.has(cursor) && !protectedSet.has(cursor)) {
+                    missed.push(cursor);
+                }
+                cursor = getPreviousDay(cursor);
+                safety++;
+            }
+            return missed.sort();
+        }
+
+        function hasActiveProgressForGap() {
+            if ((AppState.data.streak || 0) > 0) return true;
+            const acts = AppState.data.activitiesData || {};
+            return Object.values(acts).some(a => a && ((a.day || 1) > 1 || a.completedToday));
+        }
+
+        function evaluateMultiDayGap() {
+            if (!AppState._initialized) return null;
+
             const today = getLocalDateString();
-            const dateInput = document.getElementById('hist-date');
-            if (dateInput && dateInput.max !== today) {
-                dateInput.max = today;
-                if (fpHistDate) {
-                    fpHistDate.set('maxDate', today);
+            const lastPointDate = getLatestRealPointDate();
+            if (!lastPointDate || !/^\d{4}-\d{2}-\d{2}$/.test(lastPointDate)) return null;
+
+            const diffDays = getDaysBetweenDates(lastPointDate, today);
+            // Dupla checagem 1: Precisa de pelo menos 2 dias civis de distância (um dia inteiro 00:00-23:59 completo sem registro)
+            if (diffDays < 2) return null;
+
+            const yesterday = getPreviousDay(today);
+            const pointDates = getAllPointDatesSet();
+            // Dupla checagem 2: Garantir que não houve adição nem ontem nem hoje
+            if (pointDates.has(yesterday) || pointDates.has(today)) return null;
+
+            const missedDates = getMissedDatesForGap(lastPointDate, today);
+            // Dupla checagem 3: Deve existir ao menos 1 dia inteiro perdido que não esteja coberto por proteção
+            if (missedDates.length === 0) return null;
+
+            // Dupla checagem 4: Só dispara se houver progresso ativo (streak > 0 ou atividade avançada/marcada)
+            if (!hasActiveProgressForGap()) return null;
+
+            const gapKey = `${lastPointDate}|${today}`;
+            // Dupla checagem 5: Não reabrir para o mesmo intervalo já tratado pelo usuário
+            if (AppState.data.lastGapHandledKey === gapKey) return null;
+
+            return { today, lastPointDate, missedDates, gapKey };
+        }
+
+        function isGapPendingConfirmation() {
+            return evaluateMultiDayGap() !== null;
+        }
+
+        let pendingGapInfo = null;
+
+        function checkMultiDayGap() {
+            const modal = document.getElementById('gap-modal');
+            if (!modal || modal.style.display === 'flex') return;
+
+            const gap = evaluateMultiDayGap();
+            if (!gap) return;
+
+            pendingGapInfo = gap;
+            const currentYear = gap.today.slice(0, 4);
+            const usedThisYear = (AppState.data.protectedDates || []).filter(d => d.startsWith(currentYear)).length;
+            const remainingProtection = Math.max(0, 14 - usedThisYear);
+            const currentStreak = AppState.data.streak || AppState.data.lastKnownStreak || 0;
+
+            const formattedMissed = gap.missedDates.slice(0, 5).map(d => {
+                const [y, m, day] = d.split('-');
+                return `${day}/${m}/${y}`;
+            }).join(', ') + (gap.missedDates.length > 5 ? ` (+${gap.missedDates.length - 5} dias)` : '');
+
+            const [ly, lm, ld] = gap.lastPointDate.split('-');
+            document.getElementById('gap-message').innerHTML =
+                `Seu último registro de pontos foi em <strong>${ld}/${lm}/${ly}</strong>. ` +
+                `Passou pelo menos <strong>${gap.missedDates.length} dia(s) completo(s) (24h+)</strong> sem adição de pontos.`;
+
+            document.getElementById('gap-details').innerHTML =
+                `• <strong>Dia(s) sem registro:</strong> ${escapeHtml(formattedMissed)}<br>` +
+                `• <strong>Sequência atual:</strong> ${currentStreak} dia(s)<br>` +
+                `• <strong>Ação ao confirmar reset:</strong> todas as Atividades (7d) voltam ao Dia 1 e a sequência é zerada.<br>` +
+                `• <strong>Proteção MS Rewards (14 dias/ano):</strong> ${remainingProtection} de 14 dias restantes em ${currentYear}.`;
+
+            const protectBtn = document.getElementById('gap-protect-btn');
+            if (protectBtn) {
+                if (currentStreak > 0 && gap.missedDates.length <= remainingProtection) {
+                    protectBtn.style.display = 'block';
+                    protectBtn.textContent = `🛡️ Salvar Streak com Proteção 14d (usar ${gap.missedDates.length} dia${gap.missedDates.length > 1 ? 's' : ''})`;
+                } else {
+                    protectBtn.style.display = 'none';
                 }
             }
 
+            modal.style.display = 'flex';
+        }
+
+        function resetAllActivitiesToDayOne() {
+            AppState.data.activitiesData = getDefaultActivities();
+        }
+
+        async function confirmarResetPorPulo() {
+            if (!pendingGapInfo) return;
+            const ok = await Dialog.confirm(
+                `Confirma zerar a sequência (${AppState.data.streak} dias) e resetar todas as Atividades (7d) para o Dia 1?`,
+                "Confirmar Reset de Pulo"
+            );
+            if (!ok) return;
+
+            AppState.data.streak = 0;
+            AppState.data.streakManualOverride = false;
+            AppState.data.lastGapHandledKey = pendingGapInfo.gapKey;
+            resetAllActivitiesToDayOne();
+            AppState.save('Reset confirmado após pulo de dias');
+            document.getElementById('gap-modal').style.display = 'none';
+            pendingGapInfo = null;
+            atualizarInterfaceCompleta();
+            showToast("Atividades e sequência resetadas após confirmação.", 2800);
+        }
+
+        async function confirmarProtecao14Dias() {
+            if (!pendingGapInfo) return;
+            const qtd = pendingGapInfo.missedDates.length;
+            const ok = await Dialog.confirm(
+                `Ativar a Proteção de Sequência (14 dias) para manter seu streak de ${AppState.data.streak} dias?\n\n` +
+                `Isso consumirá ${qtd} dia(s) da sua cota anual de proteção e resetará as Atividades (7d) para o Dia 1.`,
+                "Confirmar Proteção de 14 Dias"
+            );
+            if (!ok) return;
+
+            const merged = new Set([...(AppState.data.protectedDates || []), ...pendingGapInfo.missedDates]);
+            AppState.data.protectedDates = Array.from(merged).sort();
+            AppState.data.lastGapHandledKey = pendingGapInfo.gapKey;
+            resetAllActivitiesToDayOne();
+            if (!AppState.data.streakManualOverride) {
+                AppState.data.streak = Math.max(AppState.data.streak || 0, calculateStreak());
+            }
+            AppState.save('Salvar streak com Proteção 14 dias');
+            document.getElementById('gap-modal').style.display = 'none';
+            pendingGapInfo = null;
+            atualizarInterfaceCompleta();
+            SoundFX.star();
+            showToast(`🛡️ Streak salvo com Proteção! (${qtd} dia(s) protegido(s))`, 3000);
+        }
+
+        function ignorarPuloPorEnquanto() {
+            if (pendingGapInfo) {
+                AppState.data.lastGapHandledKey = pendingGapInfo.gapKey;
+                AppState.save();
+            }
+            document.getElementById('gap-modal').style.display = 'none';
+            pendingGapInfo = null;
+            showToast("Lembrete adiado — lance os dias faltantes ou edite manualmente.", 2500);
+        }
+        // ==================== FIM: DETECÇÃO DE PULO DE MÚLTIPLOS DIAS ====================
+
+        // ==================== ATIVITIES LOGIC ====================
+        let fpHistDate = null;
+        let lastKnownToday = getLocalDateString();
+        let isAppReady = false;
+        function checkActivityCycles() {
+            const today = getLocalDateString();
+            const yesterday = getPreviousDay(today);
+            const dayChanged = today !== lastKnownToday;
+            const dateInput = document.getElementById('hist-date');
+            if (dateInput && (dateInput.max !== today || dayChanged)) {
+                const shouldAdvanceDate = !dateInput.value || dateInput.value <= lastKnownToday;
+                dateInput.max = today;
+                if (fpHistDate) {
+                    fpHistDate.set('maxDate', today);
+                    if (dayChanged && shouldAdvanceDate) {
+                        fpHistDate.setDate(today, false);
+                    } else if (dayChanged) {
+                        fpHistDate.redraw();
+                    }
+                } else if (dayChanged && shouldAdvanceDate) {
+                    dateInput.value = today;
+                }
+            }
+
+            const gapPending = isGapPendingConfirmation();
             const acts = AppState.data.activitiesData;
             let changed = false;
 
-            for (let key in acts) {
-                const act = acts[key];
-                if (act.completedToday && act.lastDate !== today) {
-                    if (act.day >= 7) {
-                        act.day = 1;
-                        act.puzzleGiven = false;
-                    } else {
-                        act.day++;
+            if (!gapPending) {
+                const hasPointHistory = Boolean(getLatestRealPointDate());
+                for (let key in acts) {
+                    const act = acts[key];
+                    if (act.completedToday && act.lastDate !== today) {
+                        if (act.lastDate === yesterday) {
+                            if (act.day >= 7) {
+                                act.day = 1;
+                                act.puzzleGiven = false;
+                            } else {
+                                act.day++;
+                            }
+                            act.completedToday = false;
+                            changed = true;
+                        } else if (!hasPointHistory) {
+                            act.completedToday = false;
+                            changed = true;
+                        }
                     }
-                    act.completedToday = false;
-                    changed = true;
                 }
             }
             if (changed) {
@@ -3814,6 +4751,15 @@
             }
 
             checkPuzzleCycle();
+
+            if (dayChanged) {
+                lastKnownToday = today;
+                if (isAppReady) {
+                    checkNewMonth();
+                    atualizarInterfaceCompleta();
+                    checkMultiDayGap();
+                }
+            }
         }
 
         function toggleActivity(key) {
@@ -3846,6 +4792,36 @@
             renderActivities();
         }
 
+        function completeAllActivities() {
+            const today = getLocalDateString();
+            const acts = AppState.data.activitiesData;
+            const todayAlreadyLogged = AppState.data.history.some(h => h.fullDate === today);
+            let countMarked = 0;
+
+            for (let key in acts) {
+                const act = acts[key];
+                if (!act.completedToday || act.lastDate !== today) {
+                    act.completedToday = true;
+                    act.lastDate = today;
+                    countMarked++;
+                    if (act.day === 7 && !act.puzzleGiven && todayAlreadyLogged) {
+                        act.puzzleGiven = true;
+                        addPuzzlePiece(true, true);
+                    }
+                }
+            }
+
+            if (countMarked === 0) {
+                showToast("Todas as atividades de hoje já estão marcadas!", 1800);
+                return;
+            }
+
+            SoundFX.star();
+            AppState.save('Marcar todas as atividades');
+            renderActivities();
+            showToast(`✓ ${countMarked} atividade(s) marcada(s) hoje!`, 2000);
+        }
+
         function checkPuzzleCycle() {
             const today = getLocalDateString();
             const pz = AppState.data.puzzleData;
@@ -3854,6 +4830,7 @@
             if (pz.completedToday && pz.lastCompletedDate !== today) {
                 pz.pieces = 0;
                 pz.completedToday = false;
+                pz.countedToday = false;
                 AppState.save();
                 renderPuzzle();
             }
@@ -3893,12 +4870,31 @@
             const today = getLocalDateString();
             pz.completedToday = true;
             pz.lastCompletedDate = today;
+            if (!pz.countedToday) {
+                AppState.data.puzzlesCompleted = (AppState.data.puzzlesCompleted || 0) + 1;
+                pz.countedToday = true;
+            }
 
             SoundFX.fanfare();
             dispararConfetesEspeciais();
             if (!deferSave) AppState.save('Completar quebra-cabeça');
             renderPuzzle();
             showToast("🎉 12/12 PEÇAS! Quebra-cabeça concluído!", 3500);
+        }
+
+        async function editPuzzlesCompleted() {
+            const current = AppState.data.puzzlesCompleted || 0;
+            const input = await Dialog.prompt(
+                "Total de quebra-cabeças (12 peças) já completados:",
+                current,
+                "Quebra-Cabeças Completados"
+            );
+            if (input === null) return;
+            const val = validatePositiveNumber(input, 9999);
+            AppState.data.puzzlesCompleted = val;
+            AppState.save('Editar contador de quebra-cabeças');
+            renderPuzzle();
+            showToast(`Contador atualizado: ${val} quebra-cabeça(s)!`, 1800);
         }
 
         async function editPuzzlePieces() {
@@ -4074,6 +5070,11 @@
 
             svgHtml += `</svg>`;
             container.innerHTML = svgHtml;
+
+            const completedBadge = document.getElementById('puzzle-completed-count');
+            if (completedBadge) {
+                completedBadge.textContent = `🏆 ${AppState.data.puzzlesCompleted || 0}`;
+            }
 
             if (badge) {
                 badge.textContent = `${pz.pieces} / 12`;
@@ -4494,11 +5495,11 @@
             XLSX.utils.book_append_sheet(wb, wsResumo, "Resumo");
 
             const histData = [
-                ["Data Completa", "Data de Exibição", "Pontos (+pts)", "Valor em Reais (R$)"]
+                ["Data Completa", "Data de Exibição", "Pontos (+pts)", "Valor em Reais (R$)", "Nota"]
             ];
             AppState.data.history.forEach(item => {
                 const reais = parseFloat((item.pontos / taxa).toFixed(2));
-                histData.push([item.fullDate || "", item.displayDate || "", item.pontos, reais]);
+                histData.push([item.fullDate || "", item.displayDate || "", item.pontos, reais, item.note || ""]);
             });
             const wsHist = XLSX.utils.aoa_to_sheet(histData);
             XLSX.utils.book_append_sheet(wb, wsHist, "Histórico Atual");
@@ -4517,6 +5518,15 @@
                 XLSX.utils.book_append_sheet(wb, wsArc, "Meses Anteriores");
             }
 
+            if (AppState.data.redemptions && AppState.data.redemptions.length > 0) {
+                const redData = [["Data", "Prêmio", "Pontos", "Valor (R$)"]];
+                AppState.data.redemptions.forEach(r => {
+                    redData.push([r.date || "", r.name || "", r.pontos || 0, r.reais || 0]);
+                });
+                const wsRed = XLSX.utils.aoa_to_sheet(redData);
+                XLSX.utils.book_append_sheet(wb, wsRed, "Resgates");
+            }
+
             return wb;
         }
 
@@ -4529,6 +5539,10 @@
                 showToast("Nenhum dado para exportar.", 2000);
                 return;
             }
+
+            AppState.data.lastBackupExportAt = new Date().toISOString();
+            AppState.save();
+            updateBackupBadge();
 
             const wb = gerarWorkbookExcel();
             XLSX.writeFile(wb, `MSRewards_Relatorio_Excel_${getLocalDateString()}.xlsx`);
@@ -4547,10 +5561,20 @@
                 const zip = new JSZip();
                 const dataIso = getLocalDateString();
 
+                AppState.data.lastBackupExportAt = new Date().toISOString();
+                AppState.save();
+                updateBackupBadge();
+
                 const dadosBackup = {
                     saldoConta: AppState.data.saldoConta || 0,
                     eventGoal: AppState.data.eventGoal || null,
                     puzzleData: AppState.data.puzzleData || { pieces: 0, completedToday: false, lastCompletedDate: null },
+                    puzzlesCompleted: AppState.data.puzzlesCompleted || 0,
+                    redemptions: AppState.data.redemptions || [],
+                    protectedDates: AppState.data.protectedDates || [],
+                    lastGapHandledKey: AppState.data.lastGapHandledKey || null,
+                    lastBackupExportAt: AppState.data.lastBackupExportAt,
+                    lastKnownStreak: AppState.data.lastKnownStreak || 0,
                     metaMensal: AppState.data.metaMensal,
                     totalMensal: AppState.data.totalMensal,
                     streak: AppState.data.streak,
@@ -4623,6 +5647,23 @@
         }
 
         // ==================== FUNÇÕES DE ESTIMATIVA ====================
+        function getAllUniqueHistoryEntries() {
+            const map = {};
+            const archives = AppState.data.monthlyArchives || {};
+            for (let m in archives) {
+                const arc = archives[m];
+                if (arc && Array.isArray(arc.history)) {
+                    arc.history.forEach(item => {
+                        if (item && item.fullDate) map[item.fullDate] = item;
+                    });
+                }
+            }
+            (AppState.data.history || []).forEach(item => {
+                if (item && item.fullDate) map[item.fullDate] = item;
+            });
+            return Object.values(map).sort((a, b) => (b.fullDate || '').localeCompare(a.fullDate || ''));
+        }
+
         function calcularEstimativaMeta() {
             const mediaEl = document.getElementById('media-diaria');
             const faltamEl = document.getElementById('faltam-meta');
@@ -4642,10 +5683,11 @@
             const mesPrefixo = hojeStr.substring(0, 7);
             const historicoMesAtual = AppState.data.history.filter(h => h.fullDate && h.fullDate.startsWith(mesPrefixo));
             const diasRegistradosMes = historicoMesAtual.length;
+            const todasEntradas = getAllUniqueHistoryEntries();
 
             const taxa = AppState.getConversionRate();
 
-            if (diasRegistradosMes === 0 && AppState.data.history.length === 0) {
+            if (todasEntradas.length === 0) {
                 mediaEl.innerHTML = `0 pts<span class="stat-subreais">(R$ 0,00)</span>`;
                 labelEl.textContent = "Faltam para meta";
                 faltamEl.innerHTML = `<span style="color:#888">—</span>`;
@@ -4654,20 +5696,29 @@
             }
 
             let mediaDiaria = 0;
-            if (diasRegistradosMes > 0) {
+            let usandoBaseAnterior = false;
+            if (diasRegistradosMes >= 7) {
+                mediaDiaria = AppState.data.totalMensal / diasRegistradosMes;
+            } else if (todasEntradas.length >= 7) {
+                const amostra = todasEntradas.slice(0, Math.min(14, todasEntradas.length));
+                const soma = amostra.reduce((s, i) => s + i.pontos, 0);
+                mediaDiaria = soma / amostra.length;
+                usandoBaseAnterior = true;
+            } else if (diasRegistradosMes > 0) {
                 mediaDiaria = AppState.data.totalMensal / diasRegistradosMes;
             } else {
-                const totalGeral = AppState.data.history.reduce((sum, item) => sum + item.pontos, 0);
-                mediaDiaria = totalGeral / AppState.data.history.length;
+                const soma = todasEntradas.reduce((s, i) => s + i.pontos, 0);
+                mediaDiaria = soma / todasEntradas.length;
             }
             
             const mediaReais = formatarReais(mediaDiaria / taxa);
-            mediaEl.innerHTML = `${formatarNumero(Math.round(mediaDiaria))} pts<span class="stat-subreais">(${mediaReais})</span>`;
+            const baseHint = usandoBaseAnterior ? `<span class="stat-subdate">(base últimos dias)</span>` : '';
+            mediaEl.innerHTML = `${formatarNumero(Math.round(mediaDiaria))} pts<span class="stat-subreais">(${mediaReais})</span>${baseHint}`;
 
             const projEl = document.getElementById('projecao-final');
 
-            if (AppState.data.history.length < 7) {
-                const diasEspera = 7 - AppState.data.history.length;
+            if (todasEntradas.length < 7) {
+                const diasEspera = 7 - todasEntradas.length;
                 labelEl.textContent = "Faltam para meta";
                 faltamEl.innerHTML = `<span style="color:#888; font-size:18px;">Aguarde mais ${diasEspera} dia(s)</span>`;
                 projEl.innerHTML = `<small>Projeção final</small><br><strong><span style="color:#888; font-size:18px;">Aguarde mais ${diasEspera} dia(s)</span></strong>`;
@@ -4723,13 +5774,12 @@
 
         // ==================== FUNÇÕES PRINCIPAIS ====================
         function atualizarInterfaceCompleta() {
-            if (!AppState.data.streakManualOverride) {
+            if (!AppState.data.streakManualOverride && !isGapPendingConfirmation()) {
                 AppState.data.streak = calculateStreak();
             }
 
-            const pontosInput = parseFloat(document.getElementById('pontos').value.replace(/\D/g, '')) || 0;
             const taxa = AppState.getConversionRate();
-            document.getElementById('resultado').textContent = formatarReais(pontosInput / taxa);
+            atualizarResultadoConversor();
             document.getElementById('taxa-atual').textContent = `${taxa.toFixed(2).replace('.', ',')} pontos ≈ R$ 1,00`;
             const meta = AppState.data.metaMensal;
             const total = AppState.data.totalMensal;
@@ -4738,6 +5788,10 @@
             const visualBarPercent = metaBatida ? 100 : Math.min(100, rawPercent);
 
             animateValue('pontos-meta', total, ' pts');
+            const pontosMetaReaisEl = document.getElementById('pontos-meta-reais');
+            if (pontosMetaReaisEl) {
+                pontosMetaReaisEl.textContent = `(${formatarReais(total / taxa)})`;
+            }
             const progressBar = document.getElementById('progress');
             progressBar.style.width = `${visualBarPercent}%`;
 
@@ -4809,6 +5863,10 @@
             }
 
             document.getElementById('meta-value').textContent = `${formatarNumero(AppState.data.metaMensal)} pts`;
+            const metaReaisEl = document.getElementById('meta-reais');
+            if (metaReaisEl) {
+                metaReaisEl.textContent = `≈ ${formatarReais(AppState.data.metaMensal / taxa)}`;
+            }
             atualizarTempoMensal();
             calcularEstimativaMeta();
             document.getElementById('total-acumulado').textContent = `${formatarNumero(AppState.data.totalMensal)} pts`;
@@ -4836,6 +5894,8 @@
             renderActivities();
             renderPuzzle();
             renderEventGoalCard();
+            renderFloatingStreakAlert();
+            updateBackupBadge();
             if (fpHistDate) fpHistDate.redraw();
         }
 
@@ -4929,44 +5989,118 @@
             });
         }
 
+        const CARD_LABELS = {
+            'wallet-taxa': '💼 Saldo & Taxa de Conversão',
+            'activities-puzzle': '🧩 Atividades (7d) & Quebra-Cabeça',
+            'meta': '🎯 Meta Mensal',
+            'estimate': '📈 Estimativas & Meta por Data',
+            'streak': '🔥 Sequência de Dias',
+            'converter': '🎮 Conversor Pontos ⇄ Reais',
+            'history': '📅 Histórico de Pontos',
+            'stats': '📊 Estatísticas & Heatmap'
+        };
+
+        function getHiddenCards() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem('hiddenCards') || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function applyHiddenCards() {
+            const hidden = new Set(getHiddenCards());
+            document.querySelectorAll('.main > [data-card-id]').forEach(el => {
+                const id = el.getAttribute('data-card-id');
+                el.classList.toggle('card-hidden-by-user', hidden.has(id));
+            });
+        }
+
+        function toggleCardVisibility(cardId, visible) {
+            let hidden = getHiddenCards();
+            if (visible) {
+                hidden = hidden.filter(id => id !== cardId);
+            } else if (!hidden.includes(cardId)) {
+                hidden.push(cardId);
+            }
+            localStorage.setItem('hiddenCards', JSON.stringify(hidden));
+            applyHiddenCards();
+        }
+
+        function toggleStarfield(enabled) {
+            localStorage.setItem('rewardsStarsEnabled', enabled ? 'true' : 'false');
+            if (typeof window.setStarfieldEnabled === 'function') {
+                window.setStarfieldEnabled(enabled);
+            }
+            showToast(enabled ? '✨ Estrelas de fundo ativadas!' : '🌑 Estrelas de fundo pausadas!', 1600);
+        }
+
         function resetarOrdemDashboard() {
             localStorage.removeItem('dashboardCardOrder');
+            localStorage.removeItem('hiddenCards');
+            localStorage.setItem('rewardsStarsEnabled', 'true');
+            if (typeof window.setStarfieldEnabled === 'function') {
+                window.setStarfieldEnabled(true);
+            }
             const container = document.querySelector('.main');
-            if (!container) return;
-
-            const defaultOrder = ['wallet-taxa', 'taxa', 'activities-puzzle', 'meta', 'estimate', 'streak', 'converter', 'history', 'stats'];
-            const cardMap = {};
-            Array.from(container.children).forEach(child => {
-                const id = child.getAttribute('data-card-id');
-                if (id) cardMap[id] = child;
-            });
-
-            defaultOrder.forEach(id => {
-                if (cardMap[id]) container.appendChild(cardMap[id]);
-            });
-
+            if (container) {
+                const defaultOrder = ['wallet-taxa', 'activities-puzzle', 'meta', 'estimate', 'streak', 'converter', 'history', 'stats'];
+                const cardMap = {};
+                Array.from(container.children).forEach(child => {
+                    const id = child.getAttribute('data-card-id');
+                    if (id) cardMap[id] = child;
+                });
+                defaultOrder.forEach(id => {
+                    if (cardMap[id]) container.appendChild(cardMap[id]);
+                });
+            }
+            applyHiddenCards();
+            fecharPanelConfig();
             fecharTooltip();
-            showToast("✅ Ordem padrão restaurada!", 2000);
+            showToast("✅ Ordem, visibilidade e estrelas restauradas!", 2000);
             SoundFX.star();
         }
 
-        function mostrarInfoReordenar(triggerEl = null) {
-            mostrarTooltip(
-                '🔀 Organizar Painel',
-                'Agora você pode personalizar a ordem de qualquer bloco do dashboard livremente!<br><br>' +
-                '• <strong>Como fazer:</strong> Segure e arraste qualquer card pelo ícone <strong>⠿</strong>.<br>' +
-                '• A sua ordem personalizada fica salva automaticamente no navegador.<br><br>' +
-                '<button onclick="resetarOrdemDashboard()" class="dialog-btn confirm" style="width:100%; margin-top:12px;">🔄 Restaurar Ordem Padrão</button>',
-                triggerEl
-            );
+        function mostrarInfoReordenar() {
+            const modal = document.getElementById('panel-config-modal');
+            const list = document.getElementById('panel-cards-visibility-list');
+            const starCb = document.getElementById('toggle-starfield-cb');
+            if (!modal || !list) return;
+
+            if (starCb) {
+                starCb.checked = localStorage.getItem('rewardsStarsEnabled') !== 'false';
+            }
+
+            const hidden = new Set(getHiddenCards());
+            list.innerHTML = Object.keys(CARD_LABELS).map(id => {
+                const checked = !hidden.has(id) ? 'checked' : '';
+                return `
+                    <label class="panel-config-row">
+                        <span>${escapeHtml(CARD_LABELS[id])}</span>
+                        <input type="checkbox" ${checked} onchange="toggleCardVisibility('${escapeHtml(id)}', this.checked)">
+                    </label>
+                `;
+            }).join('');
+
+            modal.style.display = 'flex';
+        }
+
+        function fecharPanelConfig() {
+            const modal = document.getElementById('panel-config-modal');
+            if (modal) modal.style.display = 'none';
         }
 
         function renderEventGoalCard() {
             const bodyEl = document.getElementById('event-card-body');
             const titleEl = document.getElementById('event-card-title');
+            const quick30Btn = document.getElementById('event-quick-30d-btn');
             if (!bodyEl) return;
 
             const goal = AppState.data.eventGoal;
+            if (quick30Btn) {
+                quick30Btn.style.display = (goal && goal.date) ? 'inline-block' : 'none';
+            }
             if (!goal || !goal.date) {
                 if (titleEl) titleEl.innerHTML = '🎯 Meta por Data';
                 bodyEl.innerHTML = `
@@ -5064,6 +6198,12 @@
             document.getElementById('event-goal-date').value = goal.date || '';
             document.getElementById('event-goal-cost').value = goal.cost ? goal.cost.toString().replace('.', ',') : '';
 
+            const hasGoal = Boolean(goal && goal.date);
+            const endBtn = document.getElementById('event-end-btn');
+            const postponeBtn = document.getElementById('event-postpone-btn');
+            if (endBtn) endBtn.style.display = hasGoal ? 'block' : 'none';
+            if (postponeBtn) postponeBtn.style.display = hasGoal ? 'block' : 'none';
+
             calcularProjEvento();
             modal.style.display = 'flex';
 
@@ -5074,6 +6214,46 @@
 
         function fecharModalMetaEvento() {
             document.getElementById('event-goal-modal').style.display = 'none';
+        }
+
+        function adiarMetaEvento30d(fromCard = false) {
+            const goal = AppState.data.eventGoal || {};
+            const baseDate = fromCard ? goal.date : (document.getElementById('event-goal-date').value || goal.date);
+            if (!baseDate) {
+                showToast("Selecione uma data primeiro.", 1800);
+                return;
+            }
+            const dt = new Date(baseDate + 'T12:00:00');
+            dt.setDate(dt.getDate() + 30);
+            const nextDateStr = getLocalDateString(dt);
+
+            if (fromCard) {
+                AppState.data.eventGoal = { ...goal, date: nextDateStr };
+                AppState.save('Adiar Meta por Data (+30d)');
+                atualizarInterfaceCompleta();
+            } else {
+                const name = document.getElementById('event-goal-name').value.trim() || goal.name || 'Evento';
+                const cost = parsePositiveDecimal(document.getElementById('event-goal-cost').value);
+                AppState.data.eventGoal = { name, date: nextDateStr, cost };
+                AppState.save('Adiar Meta por Data (+30d)');
+                document.getElementById('event-goal-date').value = nextDateStr;
+                calcularProjEvento();
+                atualizarInterfaceCompleta();
+            }
+
+            const [y, m, d] = nextDateStr.split('-');
+            SoundFX.star();
+            showToast(`⏭️ Meta adiada em +30 dias (para ${d}/${m}/${y})!`, 2500);
+        }
+
+        async function encerrarMetaEvento() {
+            const ok = await Dialog.confirm("Encerrar e remover a Meta por Data atual?", "Encerrar Meta");
+            if (!ok) return;
+            AppState.data.eventGoal = null;
+            AppState.save('Encerrar Meta por Data');
+            fecharModalMetaEvento();
+            atualizarInterfaceCompleta();
+            showToast("Meta por Data encerrada.", 2000);
         }
 
         function aplicarPresetEvento(tipo) {
@@ -5271,6 +6451,12 @@
             const compareMode = selectEl ? selectEl.value : 'prev';
             let prevDays = [];
             let compareLabel = "Mês Anterior";
+            const getArchiveDays = (hist) => {
+                const ordered = hist.every(d => d && d.fullDate)
+                    ? [...hist].sort((a, b) => a.fullDate.localeCompare(b.fullDate))
+                    : [...hist].reverse();
+                return ordered.slice(0, ultimosDias.length);
+            };
 
             if (compareMode !== 'none') {
                 if (compareMode === 'prev') {
@@ -5279,11 +6465,11 @@
                     const prevMonthKey = `${prevMonthDate.getFullYear()}-${String(prevMonthDate.getMonth() + 1).padStart(2, '0')}`;
                     const prevArchive = archives[prevMonthKey] || (archiveKeys.length > 0 ? archives[archiveKeys[0]] : null);
                     if (prevArchive && prevArchive.history) {
-                        prevDays = [...prevArchive.history].reverse().slice(0, ultimosDias.length);
+                        prevDays = getArchiveDays(prevArchive.history);
                         compareLabel = prevArchive.monthName || "Mês Anterior";
                     }
                 } else if (archives[compareMode] && archives[compareMode].history) {
-                    prevDays = [...archives[compareMode].history].reverse().slice(0, ultimosDias.length);
+                    prevDays = getArchiveDays(archives[compareMode].history);
                     compareLabel = archives[compareMode].monthName || compareMode;
                 }
             }
@@ -5299,25 +6485,26 @@
             const minPts = Math.min(...todosPontos);
             const maxPts = Math.max(...todosPontos);
             const range = (maxPts - minPts) || 1;
+            const totalPoints = Math.max(ultimosDias.length, prevDays.length);
 
-            const coords = ultimosDias.map((d, index) => {
-                const x = ultimosDias.length === 1 
-                    ? w / 2 
-                    : padX + (index / (ultimosDias.length - 1)) * (w - padX * 2);
-                const y = ultimosDias.length === 1 
-                    ? h / 2 
-                    : (h - padY) - ((d.pontos - minPts) / range) * (h - padY * 2);
-                return { x, y, data: d };
-            });
+            const getX = (index) => totalPoints === 1
+                ? w / 2
+                : padX + (index / (totalPoints - 1)) * (w - padX * 2);
+            const getY = (pontos) => maxPts === minPts
+                ? h / 2
+                : (h - padY) - ((pontos - minPts) / range) * (h - padY * 2);
 
-            const prevCoords = prevDays.map((d, index) => {
-                const totalPoints = Math.max(ultimosDias.length, prevDays.length);
-                const x = prevDays.length === 1 
-                    ? w / 2 
-                    : padX + (index / (totalPoints - 1 || 1)) * (w - padX * 2);
-                const y = (h - padY) - ((d.pontos - minPts) / range) * (h - padY * 2);
-                return { x, y, data: d };
-            });
+            const coords = ultimosDias.map((d, index) => ({
+                x: getX(index),
+                y: getY(d.pontos),
+                data: d
+            }));
+
+            const prevCoords = prevDays.map((d, index) => ({
+                x: getX(index),
+                y: getY(d.pontos),
+                data: d
+            }));
 
             const tooltip = document.createElement('div');
             tooltip.className = 'chart-tooltip';
@@ -5444,6 +6631,21 @@
 
             svg.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
             chartContainer.appendChild(svg);
+
+            const legend = document.createElement('div');
+            legend.className = 'chart-legend';
+            const legendPrevHtml = prevDays.length > 0
+                ? `<span class="chart-legend-item"><span class="legend-swatch-prev"></span> ${escapeHtml(compareLabel)}</span>`
+                : '';
+            legend.innerHTML = `
+                <div class="chart-legend-items">
+                    <span class="chart-legend-item"><span class="legend-swatch-curr"></span> Mês Atual</span>
+                    ${legendPrevHtml}
+                </div>
+                <span>Faixa: ${formatarNumero(minPts)} – ${formatarNumero(maxPts)} pts</span>
+            `;
+            chartContainer.appendChild(legend);
+
             renderHeatmap();
 		}
 
@@ -5565,6 +6767,27 @@
                         showInfo();
                     }
                 });
+                if (!isFuture) {
+                    box.addEventListener('click', () => {
+                        const histIdx = AppState.data.history.findIndex(h => h.fullDate === dateKey);
+                        if (histIdx !== -1) {
+                            editarItemHistorico(histIdx);
+                        } else {
+                            if (fpHistDate) {
+                                fpHistDate.setDate(dateKey, false);
+                            } else {
+                                const dateInput = document.getElementById('hist-date');
+                                if (dateInput) dateInput.value = dateKey;
+                            }
+                            const ptsField = document.getElementById('hist-pontos');
+                            if (ptsField) {
+                                ptsField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                setTimeout(() => ptsField.focus(), 300);
+                            }
+                            showToast(`📅 Dia ${d} selecionado para lançamento!`, 1800);
+                        }
+                    });
+                }
 
                 grid.appendChild(box);
             }
@@ -5596,8 +6819,12 @@
                 const div = document.createElement('div');
                 div.className = 'history-item';
                 div.style.animationDelay = `${index * 40}ms`;
+                const noteHtml = item.note ? `<div class="history-note" title="${escapeHtml(item.note)}">📝 ${escapeHtml(item.note)}</div>` : '';
                 div.innerHTML = `
-                    <span class="history-date">${escapeHtml(item.displayDate || 'Data desconhecida')}</span>
+                    <div class="history-left-col">
+                        <span class="history-date">${escapeHtml(item.displayDate || 'Data desconhecida')}</span>
+                        ${noteHtml}
+                    </div>
                     <span class="history-points">
                         <span class="arrow">➜</span>
                         <span class="pts-value">+${formatarNumero(item.pontos)} pts</span>
@@ -5626,6 +6853,7 @@
         // ==================== FUNÇÕES DE HISTÓRICO ====================
         function addToHistory() {
             const input = document.getElementById('hist-pontos');
+            const noteInput = document.getElementById('hist-nota');
             const dateInput = document.getElementById('hist-date');
             const pts = validatePositiveNumber(input.value, 5000);
             if (pts <= 0) {
@@ -5638,7 +6866,8 @@
                 selectedDate = getLocalDateString(); 
             }
 
-            const hitMilestone = AppState.addToHistory(pts, selectedDate);
+            const noteText = noteInput ? noteInput.value.trim() : '';
+            const hitMilestone = AppState.addToHistory(pts, selectedDate, noteText);
             const hoje = new Date();
             const currentMonth = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
             if (selectedDate.startsWith(currentMonth) && AppState.data.lastMonth !== currentMonth) {
@@ -5648,6 +6877,7 @@
             }
             atualizarInterfaceCompleta();
             input.value = '';
+            if (noteInput) noteInput.value = '';
             
             const prevDayDate = getPreviousDay(selectedDate);
             const prevDayEntry = AppState.data.history.find(h => h.fullDate === prevDayDate);
@@ -5678,27 +6908,59 @@
             }
         }
 
-        async function editarItemHistorico(index) {
+        let editingHistoryIndex = null;
+
+        function editarItemHistorico(index) {
             const item = AppState.data.history[index];
+            if (!item) return;
+            editingHistoryIndex = index;
+
             const safeDate = item.displayDate || item.fullDate || '';
-            const opcao = await Dialog.prompt(`Item: ${safeDate} (+${formatarNumero(item.pontos)} pts)\n\n1 = Editar pontos\n2 = Excluir item\n\nDigite 1 ou 2:`, "1", "Gerenciar Item");
-            if (opcao === null) return;
-            
-            if (opcao === "1") {
-                let novo = await Dialog.prompt("Novo valor de pontos:", item.pontos, "Editar Pontos");
-                if (novo === null) return;
-                const validado = validatePositiveNumber(novo, 5000);
-                if (validado <= 0) return;
-                AppState.editHistoryItem(index, validado);
-                showToast(`Item atualizado para ${formatarNumero(validado)} pts`, 1800);
-            } else if (opcao === "2") {
-                const confirmado = await Dialog.confirm(`Excluir este item do histórico?\n\nData: ${safeDate}\nPontos: +${formatarNumero(item.pontos)}`, "Excluir Registro");
-                if (confirmado) {
-                    AppState.removeFromHistory(index);
-                    showToast("Item removido do histórico.", 1800);
-                }
+            document.getElementById('edit-hist-date-label').textContent = `Data: ${safeDate} (${item.fullDate || ''})`;
+            const ptsEl = document.getElementById('edit-hist-pontos');
+            const notaEl = document.getElementById('edit-hist-nota');
+            ptsEl.value = item.pontos;
+            notaEl.value = item.note || '';
+
+            document.getElementById('edit-history-modal').style.display = 'flex';
+            ptsEl.focus();
+            ptsEl.select();
+        }
+
+        function fecharModalEditarHistorico() {
+            document.getElementById('edit-history-modal').style.display = 'none';
+            editingHistoryIndex = null;
+        }
+
+        function salvarItemHistoricoModal() {
+            if (editingHistoryIndex === null) return;
+            const rawPts = document.getElementById('edit-hist-pontos').value;
+            const validado = validatePositiveNumber(rawPts, 5000);
+            if (validado <= 0) {
+                showToast("Valor inválido. Use entre 1 e 5000 pontos.", 2000);
+                return;
             }
+            const novaNota = document.getElementById('edit-hist-nota').value;
+            AppState.editHistoryItem(editingHistoryIndex, validado, novaNota);
+            fecharModalEditarHistorico();
             atualizarInterfaceCompleta();
+            showToast(`Item atualizado para ${formatarNumero(validado)} pts`, 1800);
+        }
+
+        async function excluirItemHistoricoModal() {
+            if (editingHistoryIndex === null) return;
+            const item = AppState.data.history[editingHistoryIndex];
+            if (!item) return;
+            const safeDate = item.displayDate || item.fullDate || '';
+            const confirmado = await Dialog.confirm(
+                `Excluir este item do histórico?\n\nData: ${safeDate}\nPontos: +${formatarNumero(item.pontos)}`,
+                "Excluir Registro"
+            );
+            if (!confirmado) return;
+            AppState.removeFromHistory(editingHistoryIndex);
+            fecharModalEditarHistorico();
+            atualizarInterfaceCompleta();
+            showToast("Item removido do histórico.", 1800);
         }
 
         async function clearHistory() {
@@ -5719,10 +6981,51 @@
         }
 
         // ==================== FUNÇÕES DE META E STREAK ====================
-        async function editMeta() {
-            let novo = await Dialog.prompt("Nova meta mensal (pontos):", AppState.data.metaMensal, "Editar Meta");
-            if (novo === null || novo === "") return;
-            AppState.setMeta(novo);
+        function editMeta() {
+            const modal = document.getElementById('meta-modal');
+            const ptsEl = document.getElementById('meta-input-pts');
+            const reaisEl = document.getElementById('meta-input-reais');
+            const taxa = AppState.getConversionRate();
+
+            ptsEl.value = AppState.data.metaMensal || '';
+            reaisEl.value = AppState.data.metaMensal ? (AppState.data.metaMensal / taxa).toFixed(2).replace('.', ',') : '';
+
+            ptsEl.oninput = () => {
+                const p = validatePositiveNumber(ptsEl.value, 100000);
+                ptsEl.value = ptsEl.value.replace(/\D/g, '');
+                reaisEl.value = p > 0 ? (p / taxa).toFixed(2).replace('.', ',') : '';
+            };
+
+            reaisEl.oninput = () => {
+                const r = parsePositiveDecimal(reaisEl.value, 10000);
+                ptsEl.value = r > 0 ? Math.round(r * taxa) : '';
+            };
+
+            modal.style.display = 'flex';
+            ptsEl.focus();
+            ptsEl.select();
+        }
+
+        function fecharModalMeta() {
+            document.getElementById('meta-modal').style.display = 'none';
+        }
+
+        function aplicarPresetMetaPts(pts) {
+            const taxa = AppState.getConversionRate();
+            document.getElementById('meta-input-pts').value = pts;
+            document.getElementById('meta-input-reais').value = (pts / taxa).toFixed(2).replace('.', ',');
+        }
+
+        function aplicarPresetMetaReais(reais) {
+            const taxa = AppState.getConversionRate();
+            document.getElementById('meta-input-reais').value = reais.toFixed(2).replace('.', ',');
+            document.getElementById('meta-input-pts').value = Math.round(reais * taxa);
+        }
+
+        function salvarModalMeta() {
+            const val = document.getElementById('meta-input-pts').value;
+            AppState.setMeta(val);
+            fecharModalMeta();
             atualizarInterfaceCompleta();
             showToast(`Meta atualizada para ${formatarNumero(AppState.data.metaMensal)} pts`, 1800);
         }
@@ -5762,25 +7065,331 @@
             }
         }
 
-        async function editarExemplo() {
-            let p = await Dialog.prompt("Quantidade de pontos no exemplo (maior que 0):", AppState.data.exemploPontos, "Pontos do Exemplo");
-            if (p === null) return;
-            let r = await Dialog.prompt("Valor em reais (R$, maior que 0):", String(AppState.data.exemploReais).replace('.', ','), "Reais do Exemplo");
-            if (r === null) return;
+        function editarExemplo() {
+            const modal = document.getElementById('rate-modal');
+            const pEl = document.getElementById('rate-points');
+            const rEl = document.getElementById('rate-reais');
+
+            pEl.value = AppState.data.exemploPontos;
+            rEl.value = String(AppState.data.exemploReais).replace('.', ',');
+
+            const updateRatePreview = () => {
+                const p = validatePositiveNumber(pEl.value, 100000);
+                const r = parsePositiveDecimal(rEl.value, 10000);
+                const preview = document.getElementById('rate-live-preview');
+                if (p > 0 && r > 0) {
+                    const rate = p / r;
+                    preview.innerHTML = `<strong>${rate.toFixed(2).replace('.', ',')} pontos</strong> ≈ <strong style="color:var(--gold);">R$ 1,00</strong>`;
+                } else {
+                    preview.innerHTML = `<span style="color:#ef4444;">Informe valores maiores que zero.</span>`;
+                }
+            };
+
+            pEl.oninput = updateRatePreview;
+            rEl.oninput = updateRatePreview;
+            updateRatePreview();
+
+            modal.style.display = 'flex';
+            pEl.focus();
+            pEl.select();
+        }
+
+        function aplicarPresetTaxa(pts, reais) {
+            document.getElementById('rate-points').value = pts;
+            document.getElementById('rate-reais').value = reais.toFixed(2).replace('.', ',');
+            document.getElementById('rate-points').oninput();
+        }
+
+        function fecharModalTaxa() {
+            document.getElementById('rate-modal').style.display = 'none';
+        }
+
+        function salvarModalTaxa() {
+            const p = document.getElementById('rate-points').value;
+            const r = document.getElementById('rate-reais').value;
             if (!AppState.setExample(p, r)) {
                 showToast("⚠️ Pontos e valor em reais devem ser maiores que zero.", 2500);
                 return;
             }
+            fecharModalTaxa();
             atualizarInterfaceCompleta();
-            showToast("Exemplo atualizado!", 1800);
+            showToast("Taxa atualizada!", 1800);
         }
+
+        // ==================== RESGATES, BACKUP BADGE, ALERTA FLUTUANTE E CONVERSOR ====================
+        let streakAlertDismissed = false;
+
+        function renderFloatingStreakAlert() {
+            const el = document.getElementById('floating-streak-alert');
+            if (!el) return;
+
+            const todayStr = getLocalDateString();
+            const jaRegistrouHoje = AppState.data.history.some(h => h.fullDate === todayStr);
+            const streak = AppState.data.streak || 0;
+
+            if (streak > 0 && !jaRegistrouHoje && !streakAlertDismissed) {
+                document.getElementById('floating-alert-title').textContent = `Streak de ${streak}d em risco!`;
+                document.getElementById('floating-alert-sub').textContent = `Clique para lançar hoje`;
+                el.style.display = 'flex';
+                initLottieAlert();
+            } else {
+                el.style.display = 'none';
+            }
+        }
+
+        function dispensarAlertaStreak() {
+            streakAlertDismissed = true;
+            const el = document.getElementById('floating-streak-alert');
+            if (el) el.style.display = 'none';
+        }
+
+        function focarInputPontosDoAlerta() {
+            const input = document.getElementById('hist-pontos');
+            if (input) {
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => input.focus(), 350);
+            }
+        }
+
+        function initLottieAlert() {
+            if (typeof lottie === 'undefined') return;
+            const container = document.getElementById('lottie-streak-alert-icon');
+            if (!container || container.dataset.lottieLoaded === 'true') return;
+            container.dataset.lottieLoaded = 'true';
+            try {
+                const anim = lottie.loadAnimation({
+                    container: container,
+                    renderer: 'svg',
+                    loop: true,
+                    autoplay: true,
+                    path: 'https://fonts.gstatic.com/s/e/notoemoji/latest/23f0/lottie.json'
+                });
+                anim.addEventListener('DOMLoaded', () => {
+                    Array.from(container.childNodes).forEach(node => {
+                        if (node.nodeType === 3) node.remove();
+                    });
+                });
+            } catch (e) {}
+        }
+
+        function updateBackupBadge() {
+            const badge = document.getElementById('backup-status-badge');
+            if (!badge) return;
+            const last = AppState.data.lastBackupExportAt;
+            if (!last) {
+                badge.textContent = '⚠️ Sem backup';
+                badge.className = 'backup-status-badge warn';
+                return;
+            }
+            const diffDays = Math.floor((Date.now() - new Date(last).getTime()) / 86400000);
+            if (diffDays >= 7) {
+                badge.textContent = `⚠️ Há ${diffDays}d`;
+                badge.className = 'backup-status-badge warn';
+            } else {
+                badge.textContent = diffDays === 0 ? '✅ Backup hoje' : `✅ Há ${diffDays}d`;
+                badge.className = 'backup-status-badge ok';
+            }
+        }
+
+        let converterMode = localStorage.getItem('converterMode') || 'pts-to-brl';
+
+        function toggleConverterMode() {
+            converterMode = converterMode === 'pts-to-brl' ? 'brl-to-pts' : 'pts-to-brl';
+            localStorage.setItem('converterMode', converterMode);
+            const input = document.getElementById('pontos');
+            if (input) input.value = '';
+            renderConverterUI();
+            atualizarResultadoConversor();
+        }
+
+        function renderConverterUI() {
+            const titleEl = document.getElementById('converter-title-text');
+            const labelEl = document.getElementById('converter-input-label');
+            const presetsEl = document.getElementById('converter-presets');
+            if (!titleEl || !labelEl || !presetsEl) return;
+
+            if (converterMode === 'pts-to-brl') {
+                titleEl.textContent = 'Pontos → Reais';
+                labelEl.textContent = 'pontos';
+                presetsEl.innerHTML = `
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor('saldo')">💼 Saldo</button>
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor('meta')">🎯 Meta</button>
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor(1000)">1.000</button>
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor(5000)">5.000</button>
+                `;
+            } else {
+                titleEl.textContent = 'Reais → Pontos';
+                labelEl.textContent = 'R$';
+                presetsEl.innerHTML = `
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor(15)">R$ 15</button>
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor(30)">R$ 30</button>
+                    <button type="button" class="preset-btn" onclick="aplicarAtalhoConversor(500)">R$ 500</button>
+                `;
+            }
+        }
+
+        function aplicarAtalhoConversor(val) {
+            const input = document.getElementById('pontos');
+            if (!input) return;
+            if (val === 'saldo') input.value = AppState.data.saldoConta || 0;
+            else if (val === 'meta') input.value = AppState.data.metaMensal || 0;
+            else input.value = val;
+            atualizarResultadoConversor();
+        }
+
+        function atualizarResultadoConversor() {
+            const input = document.getElementById('pontos');
+            const resEl = document.getElementById('resultado');
+            if (!input || !resEl) return;
+            const taxa = AppState.getConversionRate();
+
+            if (converterMode === 'pts-to-brl') {
+                const pts = parseFloat(String(input.value).replace(/\D/g, '')) || 0;
+                resEl.textContent = formatarReais(pts / taxa);
+            } else {
+                const reais = parsePositiveDecimal(input.value);
+                resEl.textContent = `${formatarNumero(Math.round(reais * taxa))} pts`;
+            }
+        }
+
+        function abrirModalResgate() {
+            const modal = document.getElementById('redeem-modal');
+            const presetsEl = document.getElementById('redeem-presets');
+            const nameEl = document.getElementById('redeem-name');
+            const ptsEl = document.getElementById('redeem-points');
+
+            const defaultPts = AppState.data.exemploPontos || 5165;
+
+            presetsEl.innerHTML = `
+                <button type="button" class="preset-btn" onclick="aplicarPresetResgate('Gift Card R$ 15', 2580)">R$ 15 (2.580)</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetResgate('Gift Card R$ 30', 5165)">R$ 30 (5.165)</button>
+                <button type="button" class="preset-btn" onclick="aplicarPresetResgate('Gift Card R$ 500', 86050)">R$ 500 (86.050)</button>
+            `;
+
+            nameEl.value = '';
+            ptsEl.value = defaultPts;
+            ptsEl.oninput = atualizarPreviewResgate;
+            atualizarPreviewResgate();
+            renderListaResgates();
+            modal.style.display = 'flex';
+        }
+
+        function fecharModalResgate() {
+            document.getElementById('redeem-modal').style.display = 'none';
+        }
+
+        function aplicarPresetResgate(nome, pts) {
+            document.getElementById('redeem-name').value = nome;
+            document.getElementById('redeem-points').value = pts;
+            atualizarPreviewResgate();
+        }
+
+        function atualizarPreviewResgate() {
+            const pts = validatePositiveNumber(document.getElementById('redeem-points').value, 2000000);
+            const saldoAtual = AppState.data.saldoConta || 0;
+            const novoSaldo = Math.max(0, saldoAtual - pts);
+            const taxa = AppState.getConversionRate();
+            const warn = pts > saldoAtual
+                ? `<div style="color:#fb923c; margin-top:4px; font-size:12px;">⚠️ Valor maior que o saldo atual (o saldo irá para 0 pts).</div>`
+                : '';
+
+            document.getElementById('redeem-preview').innerHTML = `
+                <div>Saldo atual: <strong>${formatarNumero(saldoAtual)} pts</strong></div>
+                <div>Resgate: <strong style="color:var(--gold);">-${formatarNumero(pts)} pts (${formatarReais(pts / taxa)})</strong></div>
+                <div>Saldo após resgate: <strong style="color:#4ade80;">${formatarNumero(novoSaldo)} pts</strong></div>
+                ${warn}
+            `;
+        }
+
+        function renderListaResgates() {
+            const container = document.getElementById('redeem-history-container');
+            const list = AppState.data.redemptions || [];
+            if (list.length === 0) {
+                container.innerHTML = '<div style="font-size:12px; color:var(--text-muted); text-align:center;">Nenhum resgate registrado ainda.</div>';
+                return;
+            }
+            const taxa = AppState.getConversionRate();
+            const totalPts = list.reduce((s, r) => s + (r.pontos || 0), 0);
+            const totalReais = formatarReais(totalPts / taxa);
+
+            container.innerHTML = `
+                <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin-bottom:6px; display:flex; justify-content:space-between;">
+                    <span>RESGATES (${list.length})</span>
+                    <span style="color:var(--gold);">Total: ${formatarNumero(totalPts)} pts (${totalReais})</span>
+                </div>
+            ` + list.slice(0, 10).map((r, idx) => `
+                <div class="redeem-history-item">
+                    <span>🎁 ${escapeHtml(r.name || 'Resgate')} <small style="color:var(--text-muted);">(${escapeHtml(r.date || '')})</small></span>
+                    <span style="display:flex; align-items:center; gap:6px;">
+                        <strong style="color:var(--gold);">-${formatarNumero(r.pontos)} pts</strong>
+                        <button type="button" onclick="excluirResgate(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:12px;" title="Estornar resgate">✕</button>
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function confirmarResgate() {
+            const pts = validatePositiveNumber(document.getElementById('redeem-points').value, 2000000);
+            if (pts <= 0) {
+                showToast("Informe uma quantidade válida de pontos.", 2000);
+                return;
+            }
+            const taxa = AppState.getConversionRate();
+            const reais = parseFloat((pts / taxa).toFixed(2));
+            const name = document.getElementById('redeem-name').value.trim() || `Gift Card ${formatarReais(reais)}`;
+
+            AppState.data.saldoConta = Math.max(0, (AppState.data.saldoConta || 0) - pts);
+            AppState.data.redemptions.unshift({
+                id: Date.now(),
+                name,
+                pontos: pts,
+                reais,
+                date: new Date().toLocaleDateString('pt-BR'),
+                timestamp: Date.now()
+            });
+
+            AppState.save('Registrar resgate');
+            fecharModalResgate();
+            atualizarInterfaceCompleta();
+            SoundFX.fanfare();
+            dispararConfetes();
+            showToast(`🎁 Resgate "${name}" (-${formatarNumero(pts)} pts) registrado!`, 3000);
+        }
+
+        async function excluirResgate(idx) {
+            const item = (AppState.data.redemptions || [])[idx];
+            if (!item) return;
+            const ok = await Dialog.confirm(
+                `Estornar o resgate "${item.name}"?\nIsso devolverá +${formatarNumero(item.pontos)} pts ao seu Saldo em Conta.`,
+                "Estornar Resgate"
+            );
+            if (!ok) return;
+            AppState.data.redemptions.splice(idx, 1);
+            AppState.data.saldoConta = (AppState.data.saldoConta || 0) + (item.pontos || 0);
+            AppState.save('Estornar resgate');
+            renderListaResgates();
+            atualizarPreviewResgate();
+            atualizarInterfaceCompleta();
+            showToast(`+${formatarNumero(item.pontos)} pts devolvidos ao saldo.`, 2000);
+        }
+        // ==================== FIM: RESGATES, BACKUP BADGE, ALERTA FLUTUANTE E CONVERSOR ====================
 
         // ==================== FUNÇÕES DE EXPORT/IMPORT ====================
         function exportarDados() {
+            AppState.data.lastBackupExportAt = new Date().toISOString();
+            AppState.save();
+            updateBackupBadge();
+
             const dados = {
                 saldoConta: AppState.data.saldoConta || 0,
                 eventGoal: AppState.data.eventGoal || null,
                 puzzleData: AppState.data.puzzleData || { pieces: 0, completedToday: false, lastCompletedDate: null },
+                puzzlesCompleted: AppState.data.puzzlesCompleted || 0,
+                redemptions: AppState.data.redemptions || [],
+                protectedDates: AppState.data.protectedDates || [],
+                lastGapHandledKey: AppState.data.lastGapHandledKey || null,
+                lastBackupExportAt: AppState.data.lastBackupExportAt,
+                lastKnownStreak: AppState.data.lastKnownStreak || 0,
                 metaMensal: AppState.data.metaMensal,
                 totalMensal: AppState.data.totalMensal,
                 streak: AppState.data.streak,
@@ -5864,6 +7473,12 @@
                             AppState.data.saldoConta = dados.saldoConta || 0;
                             AppState.data.eventGoal = dados.eventGoal || null;
                             AppState.data.puzzleData = dados.puzzleData || { pieces: 0, completedToday: false, lastCompletedDate: null };
+                            AppState.data.puzzlesCompleted = dados.puzzlesCompleted || 0;
+                            AppState.data.redemptions = Array.isArray(dados.redemptions) ? dados.redemptions : [];
+                            AppState.data.protectedDates = Array.isArray(dados.protectedDates) ? dados.protectedDates : [];
+                            AppState.data.lastGapHandledKey = dados.lastGapHandledKey || null;
+                            AppState.data.lastBackupExportAt = dados.lastBackupExportAt || AppState.data.lastBackupExportAt || null;
+                            AppState.data.lastKnownStreak = dados.lastKnownStreak || dados.streak || 0;
                             AppState.data.metaMensal = dados.metaMensal || 0;
                             AppState.data.totalMensal = dados.totalMensal || 0;
                             AppState.data.streak = dados.streak || 0;
@@ -5965,7 +7580,10 @@
                                 const displayDate = new Date(fullDate + 'T00:00:00')
                                     .toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })
                                     .replace('.', '');
-                                newHistory.push({ fullDate, displayDate, pontos: pontosVal, timestamp: Date.now() });
+                                const itemObj = { fullDate, displayDate, pontos: pontosVal, timestamp: Date.now() };
+                                const noteVal = r[4] ? String(r[4]).trim().slice(0, 40) : '';
+                                if (noteVal) itemObj.note = noteVal;
+                                newHistory.push(itemObj);
                             }
                         }
 
@@ -6097,6 +7715,12 @@
                     saldoConta: 0,
                     eventGoal: null,
                     puzzleData: { pieces: 0, completedToday: false, lastCompletedDate: null },
+                    puzzlesCompleted: 0,
+                    redemptions: [],
+                    protectedDates: [],
+                    lastGapHandledKey: null,
+                    lastBackupExportAt: null,
+                    lastKnownStreak: 0,
                     metaMensal: 0,
                     totalMensal: 0,
                     streak: 0,
@@ -6295,8 +7919,66 @@
                 <!-- FIM: ESTRUTURA HEATMAP ANUAL (365 DIAS) -->
             `;
 
+            const agora = new Date();
+            const currMonthKey = getLocalDateString(agora).slice(0, 7);
+            const currMonthName = agora.toLocaleString('pt-BR', { month: 'long', year: 'numeric' });
+            const currMonthEntries = AppState.data.history.filter(h => h.fullDate && h.fullDate.startsWith(currMonthKey));
+            let currentMonthCardHtml = '';
+
+            if (!archives[currMonthKey]) {
+                const currTotal = AppState.data.totalMensal || 0;
+                const metaBatidaAtual = AppState.data.metaMensal > 0 && currTotal >= AppState.data.metaMensal;
+                const metaAtualBadge = metaBatidaAtual ? `<span class="diff-tag pos">🎯 Meta Batida</span>` : '';
+
+                let currDiffBadge = `<span class="diff-tag first">⏳ Em andamento</span>`;
+                if (chronologicalKeys.length > 0) {
+                    const lastArcKey = chronologicalKeys[chronologicalKeys.length - 1];
+                    const lastArcTotal = archives[lastArcKey].totalPontos || 0;
+                    if (lastArcTotal > 0) {
+                        const diff = currTotal - lastArcTotal;
+                        const pct = ((diff / lastArcTotal) * 100).toFixed(1);
+                        if (diff > 0) currDiffBadge = `<span class="diff-tag pos">▲ +${formatarNumero(diff)} pts (+${pct}%)</span>`;
+                        else if (diff < 0) currDiffBadge = `<span class="diff-tag neg">▼ ${formatarNumero(diff)} pts (${pct}%)</span>`;
+                    }
+                }
+
+                const currDetailHtml = currMonthEntries.length > 0
+                    ? currMonthEntries.map(h => `
+                        <div class="archive-detail-item">
+                            <span>${escapeHtml(h.displayDate || h.fullDate)}${h.note ? ` • <small style="opacity:0.8;">${escapeHtml(h.note)}</small>` : ''}</span>
+                            <strong style="color:var(--accent);">+${formatarNumero(h.pontos)} pts</strong>
+                        </div>
+                    `).join('')
+                    : '<div style="color:#888; text-align:center; padding:6px;">Nenhum dia registrado neste mês ainda.</div>';
+
+                currentMonthCardHtml = `
+                    <div class="archive-card" style="border-color: rgba(34, 197, 94, 0.45);">
+                        <div class="archive-header" onclick="toggleArchiveDetail('current-month')">
+                            <div class="archive-main-info">
+                                <span class="archive-month-name">🟢 ${escapeHtml(currMonthName)} <small style="color:var(--accent); font-weight:600;">(Atual)</small></span>
+                                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                                    ${currDiffBadge}
+                                    ${metaAtualBadge}
+                                    <small style="color:var(--text-muted); font-size:11px;">🔥 Streak: ${AppState.data.streak || 0}d</small>
+                                </div>
+                            </div>
+                            <div class="archive-header-right">
+                                <span class="archive-points">${formatarNumero(currTotal)} pts</span>
+                                <span class="archive-arrow" id="arrow-current-month">▼</span>
+                            </div>
+                        </div>
+                        <div class="archive-details" id="detail-current-month" style="display:none;">
+                            <div style="margin-bottom:8px; font-weight:600; color:var(--text);">
+                                Histórico diário (${currMonthEntries.length} dias registrados):
+                            </div>
+                            ${currDetailHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
             if (chronologicalKeys.length === 0) {
-                list.innerHTML = consolidatedBannerHtml + '<div class="archive-empty">Nenhum mês arquivado ainda.</div>';
+                list.innerHTML = consolidatedBannerHtml + currentMonthCardHtml + '<div class="archive-empty">Nenhum mês anterior arquivado ainda.</div>';
             } else {
                 const displayKeys = [...chronologicalKeys].reverse();
 
@@ -6304,6 +7986,8 @@
                     const data = archives[key];
                     const currTotal = data.totalPontos || 0;
                     const finalStreak = data.streak !== undefined ? data.streak : 0;
+                    const metaBatidaArc = data.metaMensal > 0 && currTotal >= data.metaMensal;
+                    const metaBadgeHtml = metaBatidaArc ? `<span class="diff-tag pos">🎯 Meta Batida</span>` : '';
                     
                     const currentIndex = chronologicalKeys.indexOf(key);
                     let diffBadgeHtml = '';
@@ -6333,7 +8017,7 @@
                     if (data.history && data.history.length > 0) {
                         historyDetailHtml = data.history.map(h => `
                             <div class="archive-detail-item">
-                                <span>${escapeHtml(h.displayDate || h.fullDate)}</span>
+                                <span>${escapeHtml(h.displayDate || h.fullDate)}${h.note ? ` • <small style="opacity:0.8;">${escapeHtml(h.note)}</small>` : ''}</span>
                                 <strong style="color:var(--accent);">+${formatarNumero(h.pontos)} pts</strong>
                             </div>
                         `).join('');
@@ -6349,6 +8033,7 @@
                                     <span class="archive-month-name">📅 ${escapeHtml(data.monthName || key)}</span>
                                     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                                         ${diffBadgeHtml}
+                                        ${metaBadgeHtml}
                                         <small style="color:var(--text-muted); font-size:11px;">🔥 Streak: ${finalStreak}d</small>
                                     </div>
                                 </div>
@@ -6367,7 +8052,7 @@
                     `;
                 }).join('');
 
-                list.innerHTML = consolidatedBannerHtml + cardsHtml;
+                list.innerHTML = consolidatedBannerHtml + currentMonthCardHtml + cardsHtml;
             }
             
             document.getElementById('archive-modal').style.display = 'flex';
@@ -6807,19 +8492,49 @@
         }
 
         async function gerarCardConquista() {
-            const isLight = document.body.classList.contains('light');
-            const canvas = document.createElement('canvas');
+            const modal = document.getElementById('card-preview-modal');
+            const canvas = document.getElementById('card-preview-canvas');
+            if (!modal || !canvas) return;
+
             canvas.width = 1200;
             canvas.height = 700;
             await desenharCardNoCanvas(canvas);
+            modal.style.display = 'flex';
+        }
 
+        function fecharModalPreviewCard() {
+            const modal = document.getElementById('card-preview-modal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function baixarImagemCardPreview() {
+            const canvas = document.getElementById('card-preview-canvas');
+            if (!canvas) return;
+            const isLight = document.body.classList.contains('light');
             const link = document.createElement('a');
             const dataIso = getLocalDateString().slice(0, 7);
             link.download = `MSRewards_Resumo_${dataIso}_${isLight ? 'Claro' : 'Escuro'}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
+            showToast(`📸 Card Full HD (${isLight ? 'Modo Claro' : 'Modo Escuro'}) baixado!`);
+        }
 
-            showToast(`📸 Card Full HD com QR Code (${isLight ? 'Modo Claro' : 'Modo Escuro'}) gerado!`);
+        function copiarImagemCardPreview() {
+            const canvas = document.getElementById('card-preview-canvas');
+            if (!canvas || !navigator.clipboard || typeof ClipboardItem === 'undefined') {
+                showToast("❌ Cópia de imagem não suportada neste navegador/contexto. Use Baixar PNG.", 2800);
+                return;
+            }
+            canvas.toBlob(async (blob) => {
+                if (!blob) return;
+                try {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                    SoundFX.star();
+                    showToast("📋 Imagem copiada! Cole com Ctrl+V onde quiser.", 2500);
+                } catch (err) {
+                    showToast("❌ Permissão negada para copiar imagem (file://). Use Baixar PNG.", 3000);
+                }
+            }, 'image/png');
         }
 
 		// ==================== ANÁLISE POR DIA DA SEMANA ====================
@@ -7030,12 +8745,15 @@
                 sc: data.saldoConta || 0,
                 eg: data.eventGoal || null,
                 pz: data.puzzleData || null,
+                pc: data.puzzlesCompleted || 0,
+                rd: includeAllArchivesHistory ? (data.redemptions || []).slice(0, 15) : [],
+                pd: data.protectedDates || [],
                 lm: data.lastMonth || null,
                 m: data.metaMensal,
                 s: data.streak,
                 o: data.streakManualOverride ? 1 : 0,
                 e: [data.exemploPontos, data.exemploReais],
-                h: (data.history || []).map(i => [i.fullDate, i.pontos]),
+                h: (data.history || []).map(i => i.note ? [i.fullDate, i.pontos, i.note] : [i.fullDate, i.pontos]),
                 a: data.activitiesData,
                 arc: sortedKeys.map(k => {
                     const a = data.monthlyArchives[k];
@@ -7051,10 +8769,12 @@
         }
 
         function unpackSyncData(packed) {
-            const history = (packed.h || []).map(([fullDate, pontos]) => {
+            const history = (packed.h || []).map(([fullDate, pontos, note]) => {
                 const dateObj = new Date(fullDate + 'T00:00:00');
                 const displayDate = dateObj.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '');
-                return { fullDate, displayDate, pontos, timestamp: Date.now() };
+                const obj = { fullDate, displayDate, pontos, timestamp: Date.now() };
+                if (note) obj.note = String(note).slice(0, 40);
+                return obj;
             });
 
             const monthlyArchives = {};
@@ -7084,6 +8804,12 @@
                 saldoConta: packed.sc !== undefined ? packed.sc : (AppState.data.saldoConta || 0),
                 eventGoal: packed.eg !== undefined ? packed.eg : (AppState.data.eventGoal || null),
                 puzzleData: packed.pz || AppState.data.puzzleData || { pieces: 0, completedToday: false, lastCompletedDate: null },
+                puzzlesCompleted: packed.pc !== undefined ? packed.pc : (AppState.data.puzzlesCompleted || 0),
+                redemptions: Array.isArray(packed.rd) ? packed.rd : (AppState.data.redemptions || []),
+                protectedDates: Array.isArray(packed.pd) ? packed.pd : (AppState.data.protectedDates || []),
+                lastGapHandledKey: null,
+                lastBackupExportAt: AppState.data.lastBackupExportAt || null,
+                lastKnownStreak: packed.s || 0,
                 lastMonth: packed.lm !== undefined ? packed.lm : null,
                 metaMensal: packed.m || 0,
                 totalMensal: 0,
@@ -7222,8 +8948,16 @@
             }
         }
 		
+        function sanitizePointsInput() {
+            const input = document.getElementById('hist-pontos');
+            if (input && /\D/.test(input.value)) {
+                input.value = '';
+            }
+        }
+
         function setupInputValidation() {
             const input = document.getElementById('hist-pontos');
+            sanitizePointsInput();
             input.addEventListener('input', () => {
                 let val = input.value.replace(/\D/g, '');
                 if (val.length > 5) val = val.slice(0, 5);
@@ -7242,6 +8976,90 @@
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     document.getElementById('hist-pontos').focus();
+                }
+            });
+
+            const notaInput = document.getElementById('hist-nota');
+            if (notaInput) {
+                notaInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addToHistory();
+                    }
+                });
+            }
+
+            const editPts = document.getElementById('edit-hist-pontos');
+            const editNota = document.getElementById('edit-hist-nota');
+            if (editPts) {
+                editPts.addEventListener('input', () => {
+                    let val = editPts.value.replace(/\D/g, '');
+                    if (val.length > 5) val = val.slice(0, 5);
+                    if (parseInt(val) > 5000) val = '5000';
+                    editPts.value = val;
+                });
+                editPts.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        salvarItemHistoricoModal();
+                    }
+                });
+            }
+            if (editNota) {
+                editNota.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        salvarItemHistoricoModal();
+                    }
+                });
+            }
+
+            ['meta-input-pts', 'meta-input-reais'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            salvarModalMeta();
+                        }
+                    });
+                }
+            });
+
+            ['rate-points', 'rate-reais'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            salvarModalTaxa();
+                        }
+                    });
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                const dialogModal = document.getElementById('dialog-modal');
+                if (dialogModal && dialogModal.style.display === 'flex') return;
+                const closers = [
+                    ['edit-history-modal', fecharModalEditarHistorico],
+                    ['meta-modal', fecharModalMeta],
+                    ['rate-modal', fecharModalTaxa],
+                    ['redeem-modal', fecharModalResgate],
+                    ['event-goal-modal', fecharModalMetaEvento],
+                    ['panel-config-modal', fecharPanelConfig],
+                    ['card-preview-modal', fecharModalPreviewCard],
+                    ['archive-modal', fecharResumoArquivos],
+                    ['weekday-modal', fecharAnaliseSemanal],
+                    ['sync-modal', fecharModalSync]
+                ];
+                for (const [id, fn] of closers) {
+                    const m = document.getElementById(id);
+                    if (m && m.style.display === 'flex') {
+                        fn();
+                        break;
+                    }
                 }
             });
         }
@@ -7293,8 +9111,13 @@
             }
 
             let lastTime = 0;
+            let starAnimId = null;
 
             function render(currentTime) {
+                if (localStorage.getItem('rewardsStarsEnabled') === 'false') {
+                    starAnimId = null;
+                    return;
+                }
                 if (!lastTime) lastTime = currentTime;
                 const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
                 lastTime = currentTime;
@@ -7331,12 +9154,29 @@
                 }
 
                 ctx.globalAlpha = 1;
-                requestAnimationFrame(render);
+                starAnimId = requestAnimationFrame(render);
             }
+
+            window.setStarfieldEnabled = function(enabled) {
+                if (enabled) {
+                    canvas.style.display = 'block';
+                    lastTime = 0;
+                    if (!starAnimId) {
+                        starAnimId = requestAnimationFrame(render);
+                    }
+                } else {
+                    if (starAnimId) {
+                        cancelAnimationFrame(starAnimId);
+                        starAnimId = null;
+                    }
+                    ctx.clearRect(0, 0, w, h);
+                    canvas.style.display = 'none';
+                }
+            };
 
             window.addEventListener('resize', debounce(resize, 150));
             resize();
-            requestAnimationFrame(render);
+            window.setStarfieldEnabled(localStorage.getItem('rewardsStarsEnabled') !== 'false');
         }
 	
         // ==================== INICIALIZAÇÃO ====================
@@ -7352,9 +9192,17 @@
             checkNewMonth();
             applyLayoutMode();
             initSortableDashboard();
+            applyHiddenCards();
             initDraggableTooltip();
+            const todayStr = getLocalDateString();
+            const dateInput = document.getElementById('hist-date');
+            dateInput.value = todayStr;
+            dateInput.max = todayStr;
+            lastKnownToday = todayStr;
+
             initFlatpickr();
             initLottieFlame();
+            renderConverterUI();
             if (typeof window.autoAnimate === 'function') {
                 const histList = document.getElementById('history-list');
                 if (histList) window.autoAnimate(histList);
@@ -7370,25 +9218,23 @@
                 }
             });
             
-            const todayStr = getLocalDateString();
-            const dateInput = document.getElementById('hist-date');
-            dateInput.value = todayStr;
-            dateInput.max = todayStr;
-            
             atualizarInterfaceCompleta();
+            isAppReady = true;
             verificarSincronizacaoURL();
+            checkMultiDayGap();
 
             const pontosInput = document.getElementById('pontos');
             pontosInput.addEventListener('input', function() {
-                let val = this.value.replace(/\D/g, '');
-                if (val.length > 1) {
-                    val = val.replace(/^0+/, '') || '0';
+                if (converterMode === 'pts-to-brl') {
+                    let val = this.value.replace(/\D/g, '');
+                    if (val.length > 1) {
+                        val = val.replace(/^0+/, '') || '0';
+                    }
+                    this.value = val;
+                } else {
+                    this.value = this.value.replace(/[^\d.,]/g, '');
                 }
-                this.value = val;
-
-                const pontos = parseFloat(val) || 0;
-                const taxa = AppState.getConversionRate();
-                document.getElementById('resultado').textContent = formatarReais(pontos / taxa);
+                atualizarResultadoConversor();
             });
 
             if (isStreakMilestone(AppState.data.streak)) {
@@ -7397,9 +9243,22 @@
 
 			document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) {
+                    sanitizePointsInput();
                     checkActivityCycles();
                     atualizarTempoMensal();
                 }
+            });
+
+            window.addEventListener('focus', () => {
+                sanitizePointsInput();
+                checkActivityCycles();
+                atualizarTempoMensal();
+            });
+
+            window.addEventListener('pageshow', () => {
+                sanitizePointsInput();
+                checkActivityCycles();
+                atualizarTempoMensal();
             });
 
             setInterval(() => {
@@ -7422,6 +9281,7 @@
             if (typeof flatpickr === 'undefined') return;
             const dateInput = document.getElementById('hist-date');
             if (!dateInput) return;
+            if (dateInput._flatpickr) dateInput._flatpickr.destroy();
 
             fpHistDate = flatpickr(dateInput, {
                 locale: 'pt',
@@ -7431,6 +9291,12 @@
                 defaultDate: getLocalDateString(),
                 maxDate: getLocalDateString(),
                 disableMobile: true,
+                onReady: function(selectedDates, dateStr, instance) {
+                    if (instance.altInput) {
+                        instance.altInput.setAttribute('autocomplete', 'off');
+                        instance.altInput.setAttribute('name', 'hist-date-display');
+                    }
+                },
                 onDayCreate: function(dObj, dStr, fp, dayElem) {
                     const dateStr = getLocalDateString(dayElem.dateObj);
                     if (AppState.data.history && AppState.data.history.some(h => h.fullDate === dateStr)) {
