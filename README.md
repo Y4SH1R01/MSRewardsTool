@@ -1,6 +1,6 @@
 # 🎮 Microsoft Rewards Tool
 
-[![Versão](https://img.shields.io/badge/Versão-1.10.1-brightgreen)]()
+[![Versão](https://img.shields.io/badge/Versão-1.11-brightgreen)]()
 [![Licença](https://img.shields.io/badge/Licença-GPL--3.0-blue)]()
 [![Status](https://img.shields.io/badge/Status-Ativo-success)]()
 [![Changelog](https://shields.io/badge/Changelog-blue)](https://github.com/Y4SH1R01/MSRewardsTool/releases)
@@ -124,8 +124,8 @@ Projeto criado com carinho para a comunidade brasileira de caçadores do Microso
 * Correções e features v1.4.0: GLM-5.2-Deep Think Max & Gemini-3.7-flash.
 * Correções e features v1.5.0-1.9.1a: Gemini-3.7/3.8-flash.
 * Correções e features v1.10: Gemini-3.8-flash, Gemini-3.5-flash-lite *e* Gemini-3.1-Pro-Preview.
-* Correções e features v1.10.1: Gemini-4-Hydrogen.
+* Correções e features v1.10.1-1.11: Gemini-4-Hydrogen.
 
 Se a ferramenta te ajuda na sua rotina diária de pontos, deixe uma ⭐ no repositório!
 
-**Última atualização:** 16 de novembro de 2026.
+**Última atualização:** 24 de dezembro de 2026.
